@@ -245,12 +245,11 @@ const SECTIONS = [
   ] },
   { id: 'aboutAdv', title: 'Чим ми кращі', desc: 'Пронумеровані рядки. На комп\'ютері за курсором їде нахилене фото, а наведений рядок стає червоним', path: '/about', anchor: 'why-us', keys: ['aboutPage.adv'], groups: [
     { fields: [
-      { t: 'text', k: 'aboutPage.adv.label', label: 'Дрібний напис зліва', max: 24, hint: 'Показується в дужках' },
       { t: 'heading', k: 'aboutPage.adv.title', label: 'Заголовок', max: 50, lines: 3, line: 22, hint: HEAD_HINT },
       { t: 'image', k: 'aboutPage.adv.photo', label: 'Фото', ratio: '347/375', px: [347, 375], hint: 'Спільне фото для всіх рядків. Для окремого рядка можна поставити своє фото нижче' },
     ] },
     { fields: [{ t: 'list', k: 'aboutPage.adv.items', label: 'Переваги', max: 8, title: (it) => it.title || 'Нова перевага', add: 'Додати перевагу', blank: { title: 'Нова перевага', text: '', photo: '' }, fields: [
-      { t: 'text', k: 'title', label: 'Назва', max: 40 },
+      { t: 'text', k: 'title', label: 'Назва', max: 26, hint: 'Коротко, щоб на сайті вміщалося в один рядок' },
       { t: 'textarea', k: 'text', label: 'Опис', max: 160, lines: 2, cls: 'short' },
       { t: 'image', k: 'photo', label: 'Своє фото для цього рядка', ratio: '347/375', px: [347, 375], hint: 'Необов\'язково. Порожнє поле бере спільне фото' },
     ] }] },
