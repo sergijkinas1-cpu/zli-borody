@@ -107,5 +107,15 @@
 "w": 666,
 "h": 956,
 "webp": 1
+},
+"/about/hero-poster.jpg": {
+"w": 1280,
+"h": 720,
+"webp": 1
+},
+"/about/facts-poster.jpg": {
+"w": 1280,
+"h": 720,
+"webp": 1
 }
 }

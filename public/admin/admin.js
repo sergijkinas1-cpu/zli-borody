@@ -96,7 +96,7 @@ function set(obj, path, v) { const ks = path.split('.'); const last = ks.pop(); 
 /* ---------------- Схема розділів ---------------- */
 const SITE_LINKS = [
   ['#top', 'Початок головної'], ['#advantages', 'Блок «Переваги» на головній'], ['#services', 'Блок «Наші послуги»'], ['#works', 'Блок «Наші роботи»'], ['#team', 'Блок «Команда»'], ['#contacts', 'Блок «Де нас знайти»'], ['#about', 'Блок «Про нас»'],
-  ['/', 'Головна сторінка'], ['/blog', 'Блог'], ['/privacy', 'Політика конфіденційності'], ['/oferta', 'Договір оферти'],
+  ['/', 'Головна сторінка'], ['/about', 'Сторінка «Про нас»'], ['/blog', 'Блог'], ['/privacy', 'Політика конфіденційності'], ['/oferta', 'Договір оферти'],
 ];
 const btnFields = (base) => ({ group: 'Кнопка запису', hint: 'Порожні поля беруть текст і посилання з розділу «Контакти і запис»', fields: [
   { t: 'text', k: base + '.btnLabel', label: 'Текст кнопки', max: 24, ph: () => S.content.settings.bookingLabel },
@@ -203,6 +203,67 @@ const SECTIONS = [
       ] },
     ] },
     btnFields('footer'),
+  ] },
+  { h: 'Сторінка «Про нас»' },
+  { id: 'aboutShow', title: 'Показ сторінки', desc: 'Сторінка angrybeards.com.ua/about. Поки показ вимкнено, вона відкривається лише за прямим посиланням і прихована від Google', path: '/about', anchor: 'top', keys: ['aboutPage.enabled'], groups: [
+    { fields: [
+      { t: 'toggle', k: 'aboutPage.enabled', label: 'Показувати сторінку на сайті', hint: 'Увімкнено, пункт меню «Про нас» веде на цю сторінку, і вона з\'являється в карті сайту для Google. Вимкнено, сторінка прихована, а «Про нас» веде до блоку на головній' },
+      { t: 'note', text: 'Блоки «Наші послуги» і «Барбери» на цій сторінці ті самі, що на головній. Змінюйте їх у розділах «Наші послуги» і «Команда», і вони зміняться в обох місцях. Шапка і футер теж спільні' },
+    ] },
+  ] },
+  { id: 'aboutHero', title: 'Перший екран і акція', desc: 'Відео на фоні, заголовок, дві кнопки і червона стрічка з акцією під екраном', path: '/about', anchor: 'top', keys: ['aboutPage.hero', 'aboutPage.promo'], groups: [
+    { fields: [
+      { t: 'heading', k: 'aboutPage.hero.title', label: 'Заголовок', max: 30, lines: 2, line: 16, hint: HEAD_HINT },
+      { t: 'textarea', k: 'aboutPage.hero.text', label: 'Підзаголовок', max: 110, lines: 2, cls: 'short' },
+    ] },
+    { group: 'Червона кнопка', hint: 'Порожні поля беруть текст і посилання з розділу «Контакти і запис»', fields: [
+      { t: 'text', k: 'aboutPage.hero.btnLabel', label: 'Текст кнопки', max: 24, ph: () => S.content.settings.bookingLabel },
+      { t: 'link', k: 'aboutPage.hero.btnUrl', label: 'Посилання кнопки', ph: () => S.content.settings.bookingUrl },
+    ] },
+    { group: 'Темна кнопка', hint: 'Порожній текст ховає кнопку', fields: [
+      { row: [{ t: 'text', k: 'aboutPage.hero.btn2Label', label: 'Текст кнопки', max: 24 }, { t: 'link', k: 'aboutPage.hero.btn2Url', label: 'Куди веде', ph: '/#works' }] },
+    ] },
+    { group: 'Фон', fields: [
+      { t: 'video', k: 'aboutPage.hero.video', label: 'Відео на фоні', hint: 'MP4 до 30 МБ, без звуку. Порожнє поле залишить лише фото' },
+      { t: 'image', k: 'aboutPage.hero.poster', label: 'Фото на фоні', maxPx: 2560, hint: 'Показується, поки вантажиться відео' },
+    ] },
+    { group: 'Стрічка з акцією', hint: 'Велике значення і короткий опис поруч повторюються по колу', fields: [
+      { row: [{ t: 'text', k: 'aboutPage.promo.value', label: 'Акція', max: 8, hint: 'Наприклад, −30%' }, { t: 'textarea', k: 'aboutPage.promo.text', label: 'Опис', max: 30, lines: 2, cls: 'short', hint: 'Enter переносить рядок' }] },
+    ] },
+  ] },
+  { id: 'aboutIntro', title: 'Текст про нас', desc: 'Великий текст, який при прокрутці заливається білим слово за словом', path: '/about', anchor: 'intro', keys: ['aboutPage.intro'], groups: [
+    { fields: [{ t: 'textarea', k: 'aboutPage.intro.text', label: 'Текст', max: 300, cls: 'tall' }] },
+  ] },
+  { id: 'aboutFacts', title: 'Факти з відео', desc: 'Відео спершу маленьке, при прокрутці розкривається на весь екран, а цифри рахуються від нуля', path: '/about', anchor: 'facts', keys: ['aboutPage.facts'], groups: [
+    { fields: [{ t: 'list', k: 'aboutPage.facts.items', label: 'Факти', max: 4, title: (it) => [it.value, it.label].filter(Boolean).join(' · ') || 'Новий факт', add: 'Додати факт', blank: { value: '100+', label: 'Підпис' }, fields: [
+      { row: [{ t: 'text', k: 'value', label: 'Число', max: 8, hint: 'Наприклад, 5+, 80% або 5000+' }, { t: 'text', k: 'label', label: 'Підпис', max: 28 }] },
+    ] }] },
+    { group: 'Фон', fields: [
+      { t: 'video', k: 'aboutPage.facts.video', label: 'Відео', hint: 'MP4 до 30 МБ, без звуку' },
+      { t: 'image', k: 'aboutPage.facts.poster', label: 'Фото', maxPx: 2560, hint: 'Показується, поки вантажиться відео' },
+    ] },
+  ] },
+  { id: 'aboutAdv', title: 'Чим ми кращі', desc: 'Пронумеровані рядки. На комп\'ютері за курсором їде нахилене фото, а наведений рядок стає червоним', path: '/about', anchor: 'why-us', keys: ['aboutPage.adv'], groups: [
+    { fields: [
+      { t: 'text', k: 'aboutPage.adv.label', label: 'Дрібний напис зліва', max: 24, hint: 'Показується в дужках' },
+      { t: 'heading', k: 'aboutPage.adv.title', label: 'Заголовок', max: 50, lines: 3, line: 22, hint: HEAD_HINT },
+      { t: 'image', k: 'aboutPage.adv.photo', label: 'Фото', ratio: '347/375', px: [347, 375], hint: 'Спільне фото для всіх рядків. Для окремого рядка можна поставити своє фото нижче' },
+    ] },
+    { fields: [{ t: 'list', k: 'aboutPage.adv.items', label: 'Переваги', max: 8, title: (it) => it.title || 'Нова перевага', add: 'Додати перевагу', blank: { title: 'Нова перевага', text: '', photo: '' }, fields: [
+      { t: 'text', k: 'title', label: 'Назва', max: 40 },
+      { t: 'textarea', k: 'text', label: 'Опис', max: 160, lines: 2, cls: 'short' },
+      { t: 'image', k: 'photo', label: 'Своє фото для цього рядка', ratio: '347/375', px: [347, 375], hint: 'Необов\'язково. Порожнє поле бере спільне фото' },
+    ] }] },
+  ] },
+  { id: 'aboutFaq', title: 'Запитання', desc: 'Заголовок зліва липне під шапкою, справа список запитань, що розкриваються', path: '/about', anchor: 'faq', keys: ['aboutPage.faq'], groups: [
+    { fields: [
+      { t: 'heading', k: 'aboutPage.faq.title', label: 'Заголовок', max: 40, lines: 2, line: 20, hint: HEAD_HINT },
+      { t: 'textarea', k: 'aboutPage.faq.text', label: 'Опис', max: 200, lines: 2, cls: 'short' },
+    ] },
+    { fields: [{ t: 'list', k: 'aboutPage.faq.items', label: 'Запитання', max: 20, title: (it) => it.q || 'Нове запитання', add: 'Додати запитання', blank: { q: 'Нове запитання', a: '' }, fields: [
+      { t: 'text', k: 'q', label: 'Запитання', max: 90 },
+      { t: 'textarea', k: 'a', label: 'Відповідь', max: 600, cls: 'tall' },
+    ] }] },
   ] },
   { h: 'Блог' },
   { id: 'posts', title: 'Статті', desc: 'Створюйте, редагуйте і публікуйте статті', path: '/blog', keys: ['posts'], custom: renderPosts },
@@ -645,8 +706,8 @@ function shrinkToast(info) {
 }
 
 // Фото, що вже є на сайті, теж доступні для вибору
-const BUILTIN = ['/hero-poster.jpg', '/img/about.jpg', '/img/about-inline.jpg', '/img/card-result.jpg', '/img/card-service.jpg', '/img/work-1.jpg', '/img/work-2.jpg', '/img/work-3.jpg', '/img/work-4.jpg', '/img/team-1.jpg', '/img/marquee-unit.png', '/blog/img/post-1.jpg', '/blog/img/post-2.jpg', '/blog/img/post-3.jpg', '/blog/img/post-4.jpg', '/blog/img/article-hall.jpg'].map((url) => ({ url, name: url.split('/').pop(), type: 'image/' + (url.endsWith('png') ? 'png' : 'jpeg'), builtin: true }));
-const BUILTIN_VID = [{ url: '/hero.mp4', name: 'hero.mp4', type: 'video/mp4', builtin: true }];
+const BUILTIN = ['/hero-poster.jpg', '/img/about.jpg', '/img/about-inline.jpg', '/img/card-result.jpg', '/img/card-service.jpg', '/img/work-1.jpg', '/img/work-2.jpg', '/img/work-3.jpg', '/img/work-4.jpg', '/img/team-1.jpg', '/img/marquee-unit.png', '/about/hero-poster.jpg', '/about/facts-poster.jpg', '/blog/img/post-1.jpg', '/blog/img/post-2.jpg', '/blog/img/post-3.jpg', '/blog/img/post-4.jpg', '/blog/img/article-hall.jpg'].map((url) => ({ url, name: url.split('/').pop(), type: 'image/' + (url.endsWith('png') ? 'png' : 'jpeg'), builtin: true }));
+const BUILTIN_VID = [{ url: '/hero.mp4', name: 'hero.mp4', type: 'video/mp4', builtin: true }, { url: '/about/hero.mp4', name: 'about-hero.mp4', type: 'video/mp4', builtin: true }, { url: '/about/facts.mp4', name: 'about-facts.mp4', type: 'video/mp4', builtin: true }];
 async function pickMedia(kind, upOpts, note) {
   let items = [];
   try { items = (await api('/api/media')).items; } catch (e) { toast(e.message, true); }

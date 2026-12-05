@@ -17,6 +17,10 @@
       "destination": "/api/page?p=robots"
     },
     {
+      "source": "/about",
+      "destination": "/api/page?p=about"
+    },
+    {
       "source": "/privacy",
       "destination": "/api/page?p=privacy"
     },
