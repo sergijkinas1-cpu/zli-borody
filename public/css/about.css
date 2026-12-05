@@ -1,0 +1,137 @@
+/* Сторінка «Про нас». Спільні блоки (шапка, перший екран, послуги, барбери, футер) беруть стилі з site.css */
+
+/* ---------- Перший екран ---------- */
+.ab-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 18px;font-size:13px;color:#a3a3a3}
+.ab-crumbs span{color:#fff}
+.ab-crumbs i{width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);margin-right:2px}
+.ab-btns{display:flex;flex-wrap:wrap;gap:10px}
+/* Увесь текст першого екрана внизу зліва, 40px до нижнього краю */
+.ab-hero{align-items:flex-end}
+.ab-hero .wrap{padding-top:140px;padding-bottom:40px}
+.ab-hero .hero-scroll{display:none}
+.ab-hero .ab-btns .btn-dark{background:rgba(58,58,58,.92)}
+.ab-hero .ab-btns .btn-dark:hover{background:var(--chip-hover)}
+
+/* ---------- Стрічка з акцією ---------- */
+
+/* ---------- Текст, що заливається при скролі ---------- */
+.ab-intro{padding:var(--gap) 0 0}
+.ab-fill{margin:0;max-width:1100px;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:clamp(24px,calc(40 * var(--u)),40px);line-height:1.18;letter-spacing:-.003em;text-wrap:pretty}
+.ab-fill .nw{white-space:nowrap}
+.ab-fill .w{color:#fff;transition:color .35s ease}
+.js .ab-fill .w{color:#303030}
+.js .ab-fill .w.on{color:#fff}
+
+/* ---------- Факти з відео, що розкривається ---------- */
+.ab-facts{position:relative;margin-top:calc(60 * var(--u) + 20px);height:100vh;height:var(--vh0,100svh)}
+.js .ab-facts{height:calc(var(--vh0,100vh) * 2.2)}
+.fx-stage{position:sticky;top:0;height:100vh;height:var(--vh0,100svh);overflow:hidden}
+.fx-media{position:absolute;inset:0;background:#0d0d0d center/cover;will-change:clip-path}
+.js .fx-media{clip-path:inset(0 14% 38%)}
+.fx-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.fx-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,8,.85),rgba(8,8,8,.25) 45%,rgba(8,8,8,0) 70%),linear-gradient(90deg,rgba(8,8,8,.45),rgba(8,8,8,0) 60%);opacity:0;transition:opacity .8s ease}
+.ab-facts.full .fx-media::after,html:not(.js) .fx-media::after{opacity:1}
+.fx-in{position:relative;z-index:1;height:100%;display:flex;align-items:flex-end;padding-bottom:calc(56 * var(--u) + 24px)}
+.fx-list{display:flex;flex-wrap:wrap;gap:24px calc(80 * var(--u) + 10px)}
+.fx b{display:block;font-family:var(--head);font-weight:600;font-size:clamp(64px,calc(128 * var(--u)),128px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx span{display:block;margin-top:12px;font-size:clamp(15px,calc(18 * var(--u)),18px);font-weight:400;color:#dcdcdc}
+.js .fx{opacity:0;transform:translate3d(0,30px,0);transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.js .ab-facts.full .fx{opacity:1;transform:none}
+.ab-facts.full .fx:nth-child(2){transition-delay:.12s}
+.ab-facts.full .fx:nth-child(3){transition-delay:.24s}
+.ab-facts.full .fx:nth-child(4){transition-delay:.36s}
+
+/* ---------- Послуги і барбери. Ті самі блоки, що на головній ---------- */
+.pg-about .services{padding-top:var(--gap)}
+
+/* ---------- Переваги. Рядки 01–05, фото за курсором ---------- */
+.ab-adv{position:relative;padding:var(--gap) 0 0}
+.adv-head{display:flex;justify-content:flex-start;align-items:flex-start}
+.adv-lbl{flex:none;padding-top:.6em;font-size:16px;color:#cfcfcf;white-space:nowrap}
+.adv-t{margin:0;max-width:900px;text-align:left;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:clamp(34px,calc(52 * var(--u)),52px);line-height:1.12;letter-spacing:-.005em}
+.adv-t em{font-style:normal;color:var(--red)}
+.adv-list{list-style:none;margin:calc(50 * var(--u) + 10px) 0 0;padding:0}
+.adv-r{position:relative;display:grid;grid-template-columns:calc(115 * var(--u)) minmax(0,1fr) calc(400 * var(--u)) calc(300 * var(--u));align-items:center;column-gap:20px;padding:calc(30 * var(--u) + 10px) 0}
+.adv-r + .adv-r::before{content:"";position:absolute;top:0;left:calc(115 * var(--u) + 20px);right:0;height:1px;background:rgba(255,255,255,.14);transform-origin:left;transition:transform 1.2s cubic-bezier(.16,1,.3,1) .2s}
+.adv-n{padding-left:calc(20 * var(--u));font-size:clamp(16px,calc(22 * var(--u)),22px);color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums;transition:color .35s ease}
+.adv-name{margin:0;font-family:var(--head);font-weight:500;text-transform:uppercase;font-size:clamp(24px,calc(36 * var(--u)),36px);line-height:1.15;white-space:nowrap;letter-spacing:-.005em;transition:color .35s ease}
+.adv-d{margin:0;font-size:clamp(15px,calc(18 * var(--u)),18px);font-weight:300;line-height:1.4;color:rgba(255,255,255,.55);transition:color .35s ease}
+.adv-r.on .adv-name{color:var(--red)}
+.adv-r.on .adv-n,.adv-r.on .adv-d{color:#fff}
+.js .adv-r{opacity:0;transform:translate3d(0,40px,0);transition:opacity .9s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.js .adv-r.in{opacity:1;transform:none}
+.js .adv-r + .adv-r::before{transform:scaleX(0)}
+.js .adv-r.in + .adv-r.in::before{transform:scaleX(1)}
+.adv-photo{position:absolute;left:0;top:0;z-index:3;width:max(180px,calc(270 * var(--u)));aspect-ratio:347/375;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-6deg);transition:opacity .35s ease,transform .5s cubic-bezier(.16,1,.3,1);will-change:left,top}
+.adv-photo.vis{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(8deg)}
+.adv-photo img{width:100%;height:100%;object-fit:cover;box-shadow:0 24px 48px rgba(0,0,0,.55)}
+.adv-photo img.sw{animation:advSw .45s cubic-bezier(.16,1,.3,1)}
+@keyframes advSw{from{opacity:.2;transform:scale(.92)}to{opacity:1;transform:none}}
+
+/* ---------- Запитання. Ліва колонка липне під шапкою ---------- */
+.ab-faq{padding:var(--gap) 0 0}
+.faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.faq-side{position:sticky;top:calc(var(--hh,72px) + 30px)}
+.faq-t{margin:0;max-width:520px;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:32px;line-height:1.2;letter-spacing:-.005em}
+.faq-t em{font-style:normal;color:var(--red)}
+.faq-x{margin:14px 0 0;max-width:440px;font-size:16px;line-height:1.45;font-weight:300;color:var(--sub)}
+.faq-list{display:grid;gap:10px}
+.faq-i{background:var(--panel);transition:background-color .25s}
+.faq-i:hover,.faq-i.open{background:#262626}
+.faq-i h3{margin:0;font:inherit}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;min-height:70px;padding:15px 15px 15px 28px;background:none;border:0;text-align:left;font-size:17px;font-weight:500;line-height:1.35;color:#fff}
+.faq-plus{position:relative;flex:none;width:38px;height:38px;background:var(--red);transition:background-color .25s}
+.faq-plus::before,.faq-plus::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.5px;background:#fff;transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.faq-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-q:hover .faq-plus{background:var(--red-hover)}
+.faq-i.open .faq-plus::before{transform:translate(-50%,-50%) rotate(45deg)}
+.faq-i.open .faq-plus::after{transform:translate(-50%,-50%) rotate(135deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,.61,.36,1)}
+.faq-a > div{overflow:hidden}
+.faq-a p{margin:0;padding:0 70px 22px 28px;font-size:15px;font-weight:300;line-height:1.55;color:#d0d0d0}
+.faq-i.open .faq-a{grid-template-rows:1fr}
+
+/* ---------- Адаптив ---------- */
+@media (max-width:1100px){
+  .adv-r{grid-template-columns:60px minmax(0,1fr) minmax(0,34%);padding-right:0}
+  .adv-r + .adv-r::before{left:80px}
+  .adv-name{white-space:normal}
+  .adv-n{padding-left:0}
+}
+@media (max-width:860px){
+  .adv-head{flex-direction:column;gap:14px}
+  .adv-t{font-size:clamp(30px,6.5vw,44px)}
+  .adv-list{margin-top:26px}
+  .adv-r{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"num name" "num desc";align-items:start;column-gap:8px;padding:22px 0}
+  .adv-r + .adv-r::before{left:0}
+  .adv-n{grid-area:num;padding-top:5px;font-size:14px}
+  .adv-name{grid-area:name;font-size:24px}
+  .adv-d{grid-area:desc;margin-top:8px;font-size:14.5px;max-width:520px}
+  .adv-photo{display:none}
+  .faq-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .faq-side{position:static}
+  .fx-list{gap:22px 36px}
+}
+@media (max-width:560px){
+  .ab-btns{display:grid;grid-template-columns:1fr;justify-self:stretch;width:100%;gap:10px}
+  .ab-hero .ab-btns .btn{width:100%;min-width:0}
+  .ab-crumbs{margin-bottom:14px;font-size:12px}
+  .ab-hero .hero-in{transform:none}
+  .ab-hero .wrap{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+  .ab-fill{font-size:22px;line-height:1.2}
+  .fx-in{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+  .fx-list{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+  .fx b{font-size:52px}
+  .fx span{font-size:13.5px;margin-top:8px}
+  .faq-t{font-size:28px}
+  .faq-x{font-size:14px}
+  .faq-q{min-height:61px;padding:13px 13px 13px 18px;font-size:15px;gap:12px}
+  .faq-plus{width:34px;height:34px}
+  .faq-a p{padding:0 18px 17px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .ab-facts{height:auto}
+  .fx-stage{position:relative}
+  .js .fx-media{clip-path:none}
+  .fx-media video{display:none}
+}
