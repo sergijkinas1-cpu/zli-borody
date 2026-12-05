@@ -53,6 +53,8 @@
   "poster": "/hero-poster.jpg"
  },
  "marquee": {
+  "value": "−30%",
+  "text": "на базові\nпослуги для ЗСУ",
   "image": "/img/marquee-unit.png"
  },
  "why": {

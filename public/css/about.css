@@ -13,9 +13,6 @@
 .ab-hero .ab-btns .btn-dark:hover{background:var(--chip-hover)}
 
 /* ---------- Стрічка з акцією ---------- */
-.ab-mq .pr-u{display:flex;align-items:center;gap:calc(14 * var(--u) + 4px);margin-right:calc(80 * var(--u) + 10px);flex:none;color:#fff;white-space:nowrap}
-.ab-mq .pr-u b{font-family:var(--head);font-weight:600;font-size:max(46px,calc(92 * var(--u)));line-height:1;letter-spacing:-.01em}
-.ab-mq .pr-u span{font-family:var(--head);font-weight:500;font-size:max(14px,calc(24 * var(--u)));line-height:1;text-transform:uppercase;letter-spacing:.01em}
 
 /* ---------- Текст, що заливається при скролі ---------- */
 .ab-intro{padding:var(--gap) 0 0}
@@ -121,9 +118,6 @@
   .ab-crumbs{margin-bottom:14px;font-size:12px}
   .ab-hero .hero-in{transform:none}
   .ab-hero .wrap{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
-  .ab-mq .pr-u{gap:7px;margin-right:30px}
-  .ab-mq .pr-u b{font-size:38px}
-  .ab-mq .pr-u span{font-size:12px}
   .ab-fill{font-size:22px;line-height:1.2}
   .fx-in{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
   .fx-list{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}

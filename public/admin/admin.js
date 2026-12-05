@@ -139,7 +139,10 @@ const SECTIONS = [
     ] },
   ] },
   { id: 'marquee', title: 'Бігуча стрічка', desc: 'Червона стрічка під першим екраном', path: '/', anchor: 'mq', keys: ['marquee'], groups: [
-    { fields: [{ t: 'image', k: 'marquee.image', label: 'Елемент стрічки', hint: 'PNG з прозорим фоном. Картинка повторюється по колу' }] },
+    { group: 'Акція', hint: 'Показується на головній і на сторінці «Про нас». Велике значення і короткий опис поруч повторюються по колу', fields: [
+      { row: [{ t: 'text', k: 'marquee.value', label: 'Акція', max: 8, hint: 'Наприклад, −30%' }, { t: 'textarea', k: 'marquee.text', label: 'Опис', max: 40, lines: 2, cls: 'short', hint: 'Enter переносить рядок' }] },
+    ] },
+    { group: 'Картинка', hint: 'Показується на головній замість акції, коли поля акції порожні', fields: [{ t: 'image', k: 'marquee.image', label: 'Елемент стрічки', hint: 'PNG з прозорим фоном. Картинка повторюється по колу' }] },
   ] },
   { id: 'why', title: 'Переваги', desc: 'Чотири картки складені віялом, а при прокрутці розлітаються в ряд. У ряду чергуються фото і анімація', path: '/', anchor: 'advantages', keys: ['why'], groups: [
     { fields: [{ t: 'heading', k: 'why.title', label: 'Заголовок', max: 44, lines: 2, line: 24, dim: true, hint: 'Виділіть слово і натисніть «Червоним» або «Сірим». Enter переносить рядок' }] },
@@ -211,7 +214,7 @@ const SECTIONS = [
       { t: 'note', text: 'Блоки «Наші послуги» і «Барбери» на цій сторінці ті самі, що на головній. Змінюйте їх у розділах «Наші послуги» і «Команда», і вони зміняться в обох місцях. Шапка і футер теж спільні' },
     ] },
   ] },
-  { id: 'aboutHero', title: 'Перший екран і акція', desc: 'Відео на фоні, заголовок, дві кнопки і червона стрічка з акцією під екраном', path: '/about', anchor: 'top', keys: ['aboutPage.hero', 'aboutPage.promo'], groups: [
+  { id: 'aboutHero', title: 'Перший екран', desc: 'Відео на фоні, заголовок і дві кнопки. Стрічка з акцією налаштовується в розділі «Бігуча стрічка»', path: '/about', anchor: 'top', keys: ['aboutPage.hero'], groups: [
     { fields: [
       { t: 'heading', k: 'aboutPage.hero.title', label: 'Заголовок', max: 30, lines: 2, line: 16, hint: HEAD_HINT },
       { t: 'textarea', k: 'aboutPage.hero.text', label: 'Підзаголовок', max: 110, lines: 2, cls: 'short' },
@@ -226,9 +229,6 @@ const SECTIONS = [
     { group: 'Фон', fields: [
       { t: 'video', k: 'aboutPage.hero.video', label: 'Відео на фоні', hint: 'MP4 до 30 МБ, без звуку. Порожнє поле залишить лише фото' },
       { t: 'image', k: 'aboutPage.hero.poster', label: 'Фото на фоні', maxPx: 2560, hint: 'Показується, поки вантажиться відео' },
-    ] },
-    { group: 'Стрічка з акцією', hint: 'Велике значення і короткий опис поруч повторюються по колу', fields: [
-      { row: [{ t: 'text', k: 'aboutPage.promo.value', label: 'Акція', max: 8, hint: 'Наприклад, −30%' }, { t: 'textarea', k: 'aboutPage.promo.text', label: 'Опис', max: 30, lines: 2, cls: 'short', hint: 'Enter переносить рядок' }] },
     ] },
   ] },
   { id: 'aboutIntro', title: 'Текст про нас', desc: 'Великий текст, який при прокрутці заливається білим слово за словом', path: '/about', anchor: 'intro', keys: ['aboutPage.intro'], groups: [
