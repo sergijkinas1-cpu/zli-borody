@@ -149,6 +149,8 @@
     .fx-in{padding-bottom:calc(100lvh - 100svh + 28px)}
   }
   .fx-fade{height:16%}
+  /* Сильніше затемнення за цифрами */
+  .fx-media::after{background:linear-gradient(0deg,rgba(8,8,8,.92),rgba(8,8,8,.6) 40%,rgba(8,8,8,.2) 70%,rgba(8,8,8,0) 88%),linear-gradient(90deg,rgba(8,8,8,.5),rgba(8,8,8,0) 75%)}
   .fx-media{will-change:clip-path}
   /* Послуги на телефоні трохи ближче до відео */
   .ab-facts + .services{margin-top:-16px}
