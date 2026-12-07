@@ -137,9 +137,13 @@
   .ab-fill{font-size:22px;line-height:1.2}
   .ab-facts{--sh:1;--tail:1;margin-top:calc(60 * var(--u) + 20px)}
   .fx-in{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
-  .fx-list{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:12px;width:100%}
-  .fx b{font-size:clamp(34px,10.5vw,46px)}
-  .fx span{font-size:12px;margin-top:6px;line-height:1.25}
+  .fx-list{display:grid;grid-template-columns:1fr;gap:16px}
+  .fx b{font-size:52px}
+  .fx span{font-size:13.5px;margin-top:8px}
+  /* Як у Huxley. Відео під шапкою майже на весь екран, з тонкими полями по боках */
+  .fx-stage{top:var(--hh,68px);height:calc(var(--vh0,100svh) - var(--hh,68px))}
+  .fx-media{will-change:clip-path}
+  .fx-media video{will-change:transform;backface-visibility:hidden}
   .faq-t{font-size:34px}
   .adv-card{flex-basis:calc(100% - 48px);scroll-snap-align:start}
   .adv-card img{aspect-ratio:300/340}
