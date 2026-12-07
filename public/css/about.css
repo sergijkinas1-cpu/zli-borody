@@ -134,12 +134,13 @@
   .ab-crumbs{margin-bottom:14px;font-size:12px}
   .ab-hero .hero-in{transform:none}
   .ab-hero .wrap{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+  .ab-intro{padding-top:calc(var(--gap) - 10px)}
   .ab-fill{font-size:22px;line-height:1.2}
   .ab-facts{--sh:1;--tail:1;margin-top:calc(60 * var(--u) + 20px)}
   .fx-in{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
-  .fx-list{display:grid;grid-template-columns:1fr;gap:16px}
-  .fx b{font-size:52px}
-  .fx span{font-size:13.5px;margin-top:8px}
+  .fx-list{display:grid;grid-template-columns:1fr;gap:18px}
+  .fx b{font-size:62px}
+  .fx span{font-size:15px;margin-top:8px}
   /* Як у Huxley. Відео під шапкою майже на весь екран, з тонкими полями по боках */
   .fx-stage{top:var(--hh,68px);height:calc(var(--vh0,100svh) - var(--hh,68px))}
   /* Коли адресний рядок ховається, відео дотягується до низу екрана, а цифри лишаються над панеллю браузера */
@@ -150,7 +151,7 @@
   .fx-fade{height:16%}
   .fx-media{will-change:clip-path}
   /* Послуги на телефоні трохи ближче до відео */
-  .ab-facts + .services{margin-top:-26px}
+  .ab-facts + .services{margin-top:-16px}
   .fx-media video{will-change:transform;backface-visibility:hidden}
   .faq-t{font-size:34px}
   .adv-card{flex-basis:calc(100% - 48px);scroll-snap-align:start}
