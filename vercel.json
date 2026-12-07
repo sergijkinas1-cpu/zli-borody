@@ -21,6 +21,10 @@
       "destination": "/api/page?p=about"
     },
     {
+      "source": "/cholovicha-stryzhka",
+      "destination": "/api/page?p=haircut"
+    },
+    {
       "source": "/privacy",
       "destination": "/api/page?p=privacy"
     },

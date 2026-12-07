@@ -1,0 +1,22 @@
+/* Сторінка послуги. Перший екран з фото, справа плашка з вартістю і тривалістю */
+.sp-hero{background-position:50% 62%}
+.sp-hero .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.sp-facts{display:flex;flex:none;margin:0;background:rgba(18,18,18,.55);-webkit-backdrop-filter:blur(28px) saturate(1.2);backdrop-filter:blur(28px) saturate(1.2)}
+.sp-facts div{padding:18px 28px;border-left:1px solid rgba(255,255,255,.08)}
+.sp-facts div:first-child{border-left:0}
+.sp-facts dt{font-size:13px;color:#a3a3a3}
+.sp-facts dd{margin:6px 0 0;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:26px;line-height:1.1;white-space:nowrap}
+.sp-facts div:first-child dd{color:var(--red)}
+.sp-works .lead{max-width:520px;text-wrap:balance}
+
+@media (max-width:1100px){
+  .sp-hero .wrap{flex-direction:column;align-items:flex-start;gap:28px}
+}
+@media (max-width:560px){
+  .sp-hero{background-position:58% 30%}
+  .sp-hero .wrap{gap:20px}
+  .sp-facts{width:100%}
+  .sp-facts div{flex:1;padding:12px 14px}
+  .sp-facts dt{font-size:11px}
+  .sp-facts dd{font-size:19px}
+}

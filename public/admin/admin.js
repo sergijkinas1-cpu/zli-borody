@@ -96,7 +96,7 @@ function set(obj, path, v) { const ks = path.split('.'); const last = ks.pop(); 
 /* ---------------- Схема розділів ---------------- */
 const SITE_LINKS = [
   ['#top', 'Початок головної'], ['#advantages', 'Блок «Переваги» на головній'], ['#services', 'Блок «Наші послуги»'], ['#works', 'Блок «Наші роботи»'], ['#team', 'Блок «Команда»'], ['#contacts', 'Блок «Де нас знайти»'], ['#about', 'Блок «Про нас»'],
-  ['/', 'Головна сторінка'], ['/about', 'Сторінка «Про нас»'], ['/blog', 'Блог'], ['/privacy', 'Політика конфіденційності'], ['/oferta', 'Договір оферти'],
+  ['/', 'Головна сторінка'], ['/about', 'Сторінка «Про нас»'], ['/cholovicha-stryzhka', 'Сторінка «Чоловіча стрижка»'], ['/blog', 'Блог'], ['/privacy', 'Політика конфіденційності'], ['/oferta', 'Договір оферти'],
 ];
 const btnFields = (base) => ({ group: 'Кнопка запису', hint: 'Порожні поля беруть текст і посилання з розділу «Контакти і запис»', fields: [
   { t: 'text', k: base + '.btnLabel', label: 'Текст кнопки', max: 24, ph: () => S.content.settings.bookingLabel },
@@ -261,6 +261,49 @@ const SECTIONS = [
       { t: 'textarea', k: 'aboutPage.faq.text', label: 'Опис', max: 200, lines: 2, cls: 'short' },
     ] },
     { fields: [{ t: 'list', k: 'aboutPage.faq.items', label: 'Запитання', max: 20, title: (it) => it.q || 'Нове запитання', add: 'Додати запитання', blank: { q: 'Нове запитання', a: '' }, fields: [
+      { t: 'text', k: 'q', label: 'Запитання', max: 90 },
+      { t: 'textarea', k: 'a', label: 'Відповідь', max: 600, cls: 'tall' },
+    ] }] },
+  ] },
+  { h: 'Сторінка «Чоловіча стрижка»' },
+  { id: 'haircutShow', title: 'Показ і пошук', desc: 'Сторінка angrybeards.com.ua/cholovicha-stryzhka. Поки показ вимкнено, вона відкривається лише за прямим посиланням і прихована від Google', path: '/cholovicha-stryzhka', anchor: 'top', keys: ['haircutPage.enabled', 'haircutPage.seoTitle', 'haircutPage.seoDescription'], groups: [
+    { fields: [
+      { t: 'toggle', k: 'haircutPage.enabled', label: 'Показувати сторінку на сайті', hint: 'Увімкнено, сторінка з\'являється в карті сайту для Google. Вимкнено, сторінка прихована' },
+      { t: 'text', k: 'haircutPage.seoTitle', label: 'Заголовок для Google', max: 70 },
+      { t: 'textarea', k: 'haircutPage.seoDescription', label: 'Опис для Google', max: 170, lines: 2, cls: 'short' },
+    ] },
+  ] },
+  { id: 'haircutHero', title: 'Перший екран', desc: 'Фото на фоні, заголовок, дві кнопки і плашка з вартістю та тривалістю', path: '/cholovicha-stryzhka', anchor: 'top', keys: ['haircutPage.hero'], groups: [
+    { fields: [
+      { t: 'heading', k: 'haircutPage.hero.title', label: 'Заголовок', max: 30, lines: 2, line: 16, hint: HEAD_HINT },
+      { t: 'textarea', k: 'haircutPage.hero.text', label: 'Підзаголовок', max: 160, lines: 3, cls: 'short' },
+      { t: 'image', k: 'haircutPage.hero.image', label: 'Фото на фоні', maxPx: 2560 },
+    ] },
+    { group: 'Червона кнопка', hint: 'Порожні поля беруть текст і посилання з розділу «Контакти і запис»', fields: [
+      { t: 'text', k: 'haircutPage.hero.btnLabel', label: 'Текст кнопки', max: 24, ph: () => S.content.settings.bookingLabel },
+      { t: 'link', k: 'haircutPage.hero.btnUrl', label: 'Посилання кнопки', ph: () => S.content.settings.bookingUrl },
+    ] },
+    { group: 'Темна кнопка', hint: 'Порожній текст ховає кнопку', fields: [
+      { row: [{ t: 'text', k: 'haircutPage.hero.btn2Label', label: 'Текст кнопки', max: 24 }, { t: 'link', k: 'haircutPage.hero.btn2Url', label: 'Куди веде', ph: '#works' }] },
+    ] },
+    { group: 'Плашка справа', hint: 'Порожнє значення ховає пункт', fields: [
+      { row: [{ t: 'text', k: 'haircutPage.hero.priceLabel', label: 'Підпис', max: 20 }, { t: 'text', k: 'haircutPage.hero.price', label: 'Вартість', max: 16 }] },
+      { row: [{ t: 'text', k: 'haircutPage.hero.timeLabel', label: 'Підпис', max: 20 }, { t: 'text', k: 'haircutPage.hero.time', label: 'Тривалість', max: 16 }] },
+    ] },
+  ] },
+  { id: 'haircutGallery', title: 'Галерея', desc: 'Карусель з фото стрижок і кнопка запису', path: '/cholovicha-stryzhka', anchor: 'works', keys: ['haircutPage.gallery'], groups: [
+    { fields: [{ t: 'heading', k: 'haircutPage.gallery.title', label: 'Заголовок', max: 44, lines: 2, line: 26, hint: HEAD_HINT }, { t: 'textarea', k: 'haircutPage.gallery.lead', label: 'Опис', max: 160, lines: 2, cls: 'short' }] },
+    { fields: [{ t: 'list', k: 'haircutPage.gallery.items', label: 'Фото робіт', pic: 'image', title: (it, i) => `Фото ${i + 1}`, add: 'Додати фото', blank: { image: '', alt: '' }, fields: [
+      { t: 'image', k: 'image', label: 'Фото', ratio: '335/480', px: [335, 480], hint: 'На сайті 335 на 480 пікселів. Фото обріжеться автоматично по центру' },
+      { t: 'text', k: 'alt', label: 'Опис фото для Google', max: 90 },
+    ] }] },
+  ] },
+  { id: 'haircutFaq', title: 'Запитання', desc: 'Заголовок зліва, справа список запитань, що розкриваються. Запитання потрапляють у пошук Google', path: '/cholovicha-stryzhka', anchor: 'faq', keys: ['haircutPage.faq'], groups: [
+    { fields: [
+      { t: 'heading', k: 'haircutPage.faq.title', label: 'Заголовок', max: 40, lines: 2, line: 20, hint: HEAD_HINT },
+      { t: 'textarea', k: 'haircutPage.faq.text', label: 'Опис', max: 200, lines: 2, cls: 'short' },
+    ] },
+    { fields: [{ t: 'list', k: 'haircutPage.faq.items', label: 'Запитання', max: 20, title: (it) => it.q || 'Нове запитання', add: 'Додати запитання', blank: { q: 'Нове запитання', a: '' }, fields: [
       { t: 'text', k: 'q', label: 'Запитання', max: 90 },
       { t: 'textarea', k: 'a', label: 'Відповідь', max: 600, cls: 'tall' },
     ] }] },
@@ -706,7 +749,7 @@ function shrinkToast(info) {
 }
 
 // Фото, що вже є на сайті, теж доступні для вибору
-const BUILTIN = ['/hero-poster.jpg', '/img/about.jpg', '/img/about-inline.jpg', '/img/card-result.jpg', '/img/card-service.jpg', '/img/work-1.jpg', '/img/work-2.jpg', '/img/work-3.jpg', '/img/work-4.jpg', '/img/team-1.jpg', '/img/marquee-unit.png', '/about/hero-poster.jpg', '/about/facts-poster.jpg', '/blog/img/post-1.jpg', '/blog/img/post-2.jpg', '/blog/img/post-3.jpg', '/blog/img/post-4.jpg', '/blog/img/article-hall.jpg'].map((url) => ({ url, name: url.split('/').pop(), type: 'image/' + (url.endsWith('png') ? 'png' : 'jpeg'), builtin: true }));
+const BUILTIN = ['/hero-poster.jpg', '/img/about.jpg', '/img/about-inline.jpg', '/img/card-result.jpg', '/img/card-service.jpg', '/img/work-1.jpg', '/img/work-2.jpg', '/img/work-3.jpg', '/img/work-4.jpg', '/img/team-1.jpg', '/img/marquee-unit.png', '/about/hero-poster.jpg', '/about/facts-poster.jpg', '/svc/haircut-hero.jpg', '/blog/img/post-1.jpg', '/blog/img/post-2.jpg', '/blog/img/post-3.jpg', '/blog/img/post-4.jpg', '/blog/img/article-hall.jpg'].map((url) => ({ url, name: url.split('/').pop(), type: 'image/' + (url.endsWith('png') ? 'png' : 'jpeg'), builtin: true }));
 const BUILTIN_VID = [{ url: '/hero.mp4', name: 'hero.mp4', type: 'video/mp4', builtin: true }, { url: '/about/hero.mp4', name: 'about-hero.mp4', type: 'video/mp4', builtin: true }, { url: '/about/facts.mp4', name: 'about-facts.mp4', type: 'video/mp4', builtin: true }];
 async function pickMedia(kind, upOpts, note) {
   let items = [];
