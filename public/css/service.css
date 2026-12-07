@@ -6,8 +6,12 @@
 .sp-facts div:first-child{border-left:0}
 .sp-facts dt{font-size:13px;color:#a3a3a3}
 .sp-facts dd{margin:6px 0 0;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:26px;line-height:1.1;white-space:nowrap}
-.sp-facts div:first-child dd{color:var(--red)}
-.sp-works .lead{max-width:520px;text-wrap:balance}
+.sp-facts dd{color:var(--red)}
+.sp-works .lead{max-width:640px;text-wrap:balance}
+/* Опис на першому екрані у три рівні рядки, кнопки однакової ширини */
+.sp-hero .hero-in p{max-width:500px}
+.sp-hero .ab-btns{display:grid;grid-template-columns:1fr 1fr;width:max-content}
+@media (max-width:560px){.sp-works .lead br{display:none}}
 
 @media (max-width:1100px){
   .sp-hero .wrap{flex-direction:column;align-items:flex-start;gap:28px}
@@ -19,4 +23,5 @@
   .sp-facts div{flex:1;padding:12px 14px}
   .sp-facts dt{font-size:11px}
   .sp-facts dd{font-size:19px}
+  .sp-hero .ab-btns{display:grid;grid-template-columns:1fr;width:80%}
 }
