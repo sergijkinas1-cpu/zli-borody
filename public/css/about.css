@@ -142,6 +142,12 @@
   .fx span{font-size:13.5px;margin-top:8px}
   /* Як у Huxley. Відео під шапкою майже на весь екран, з тонкими полями по боках */
   .fx-stage{top:var(--hh,68px);height:calc(var(--vh0,100svh) - var(--hh,68px))}
+  /* Коли адресний рядок ховається, відео дотягується до низу екрана, а цифри лишаються над панеллю браузера */
+  @supports (height:100lvh){
+    .fx-stage{height:calc(100lvh - var(--hh,68px))}
+    .fx-in{padding-bottom:calc(100lvh - 100svh + 28px)}
+  }
+  .fx-fade{height:16%}
   .fx-media{will-change:clip-path}
   /* Послуги на телефоні трохи ближче до відео */
   .ab-facts + .services{margin-top:-26px}
