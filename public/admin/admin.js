@@ -243,15 +243,16 @@ const SECTIONS = [
       { t: 'image', k: 'aboutPage.facts.poster', label: 'Фото', maxPx: 2560, hint: 'Показується, поки вантажиться відео' },
     ] },
   ] },
-  { id: 'aboutAdv', title: 'Чим ми кращі', desc: 'Пронумеровані рядки. На комп\'ютері за курсором їде нахилене фото, а наведений рядок стає червоним', path: '/about', anchor: 'why-us', keys: ['aboutPage.adv'], groups: [
+  { id: 'aboutAdv', title: 'Чим ми кращі', desc: 'Пронумеровані рядки. На комп\'ютері за курсором їде нахилене фото, а наведений рядок стає червоним. На телефоні картки з фото', path: '/about', anchor: 'why-us', keys: ['aboutPage.adv'], groups: [
     { fields: [
       { t: 'heading', k: 'aboutPage.adv.title', label: 'Заголовок', max: 50, lines: 3, line: 22, hint: HEAD_HINT },
       { t: 'image', k: 'aboutPage.adv.photo', label: 'Фото', ratio: '347/375', px: [347, 375], hint: 'Спільне фото для всіх рядків. Для окремого рядка можна поставити своє фото нижче' },
+      { t: 'toggle', k: 'aboutPage.adv.mobileList', label: 'На телефоні показувати списком', hint: 'Вимкнено, на телефоні переваги йдуть картками з фото, які гортаються стрілками. Увімкнено, повертається попередній вигляд списком' },
     ] },
     { fields: [{ t: 'list', k: 'aboutPage.adv.items', label: 'Переваги', max: 8, title: (it) => it.title || 'Нова перевага', add: 'Додати перевагу', blank: { title: 'Нова перевага', text: '', photo: '' }, fields: [
       { t: 'text', k: 'title', label: 'Назва', max: 26, hint: 'Коротко, щоб на сайті вміщалося в один рядок' },
       { t: 'textarea', k: 'text', label: 'Опис', max: 160, lines: 2, cls: 'short' },
-      { t: 'image', k: 'photo', label: 'Своє фото для цього рядка', ratio: '347/375', px: [347, 375], hint: 'Необов\'язково. Порожнє поле бере спільне фото' },
+      { t: 'image', k: 'photo', label: 'Фото для цього рядка', ratio: '347/375', px: [347, 375], hint: 'Показується за курсором на комп\'ютері і в картці на телефоні. Порожнє поле бере спільне фото' },
     ] }] },
   ] },
   { id: 'aboutFaq', title: 'Запитання', desc: 'Заголовок зліва липне під шапкою, справа список запитань, що розкриваються', path: '/about', anchor: 'faq', keys: ['aboutPage.faq'], groups: [

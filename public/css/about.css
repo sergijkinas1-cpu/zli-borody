@@ -23,9 +23,10 @@
 .js .ab-fill .w.on{color:#fff}
 
 /* ---------- Факти з відео, що розкривається ---------- */
-.ab-facts{position:relative;margin-top:calc(60 * var(--u) + 20px);height:100vh;height:var(--vh0,100svh)}
-.js .ab-facts{height:calc(var(--vh0,100vh) * 2.2)}
-.fx-stage{position:sticky;top:0;height:100vh;height:var(--vh0,100svh);overflow:hidden}
+.ab-facts{--sh:.9;--tail:.8;position:relative;margin-top:calc(60 * var(--u) + 10px);height:calc(var(--vh0,100svh) * var(--sh))}
+.js .ab-facts{height:calc(var(--vh0,100vh) * (var(--sh) + var(--tail)))}
+/* Відео не на весь екран, а трохи нижче, і стоїть посередині висоти */
+.fx-stage{position:sticky;top:calc(var(--vh0,100svh) * (1 - var(--sh)) / 2);height:calc(var(--vh0,100svh) * var(--sh));overflow:hidden}
 .fx-media{position:absolute;inset:0;background:#0d0d0d center/cover;will-change:clip-path}
 .js .fx-media{clip-path:inset(0 14% 38%)}
 .fx-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
@@ -55,7 +56,7 @@
 .adv-r + .adv-r::before{content:"";position:absolute;top:0;left:calc(115 * var(--u) + 20px);right:0;height:1px;background:rgba(255,255,255,.14);transform-origin:left;transition:transform 1.2s cubic-bezier(.16,1,.3,1) .2s}
 .adv-n{padding-left:calc(20 * var(--u));font-size:clamp(16px,calc(22 * var(--u)),22px);color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums;transition:color .35s ease}
 .adv-name{margin:0;font-family:var(--head);font-weight:500;text-transform:uppercase;font-size:clamp(24px,calc(36 * var(--u)),36px);line-height:1.15;white-space:nowrap;letter-spacing:-.005em;transition:color .35s ease}
-.adv-d{margin:0;font-size:clamp(15px,calc(18 * var(--u)),18px);font-weight:300;line-height:1.4;color:rgba(255,255,255,.55);transition:color .35s ease}
+.adv-d{margin:0;text-wrap:balance;font-size:clamp(15px,calc(18 * var(--u)),18px);font-weight:300;line-height:1.4;color:rgba(255,255,255,.55);transition:color .35s ease}
 .adv-r.on .adv-name{color:var(--red)}
 .adv-r.on .adv-n,.adv-r.on .adv-d{color:#fff}
 .js .adv-r{opacity:0;transform:translate3d(0,40px,0);transition:opacity .9s ease,transform 1s cubic-bezier(.16,1,.3,1)}
@@ -72,9 +73,9 @@
 .ab-faq{padding:var(--gap) 0 0}
 .faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 .faq-side{position:sticky;top:calc(var(--hh,72px) + 30px)}
-.faq-t{margin:0;max-width:520px;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:32px;line-height:1.2;letter-spacing:-.005em}
+.faq-t{margin:0;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:44px;line-height:1.12;letter-spacing:-.005em}
 .faq-t em{font-style:normal;color:var(--red)}
-.faq-x{margin:14px 0 0;max-width:440px;font-size:16px;line-height:1.45;font-weight:300;color:var(--sub)}
+.faq-x{margin:16px 0 0;max-width:460px;text-wrap:balance;font-size:16px;line-height:1.45;font-weight:300;color:var(--sub)}
 .faq-list{display:grid;gap:10px}
 .faq-i{background:var(--panel);transition:background-color .25s}
 .faq-i:hover,.faq-i.open{background:#262626}
@@ -90,6 +91,19 @@
 .faq-a > div{overflow:hidden}
 .faq-a p{margin:0;padding:0 70px 22px 28px;font-size:15px;font-weight:300;line-height:1.55;color:#d0d0d0}
 .faq-i.open .faq-a{grid-template-rows:1fr}
+
+/* Описи рівними рядками, без «драбинки», коли кожен наступний рядок коротший */
+.ab-hero .hero-in p,.ab-adv .lead,.services .lead,.team .lead{text-wrap:balance}
+
+/* ---------- Переваги карточками на телефоні ---------- */
+.adv-cards{display:none}
+.adv-card{flex:0 0 calc(50% - 7px);display:flex;flex-direction:column;gap:4px}
+.adv-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#1b1b1b}
+.adv-cb{flex:1 1 auto;padding:22px 20px 26px;background:var(--panel)}
+.adv-cb h3{margin:0;font-family:var(--head);font-weight:500;text-transform:uppercase;font-size:23px;line-height:1.15;letter-spacing:-.005em}
+.adv-cb p{margin:10px 0 0;font-size:14px;line-height:1.45;font-weight:300;color:#bdbdbd;text-wrap:pretty}
+.adv-cards .car-btn.next:not(.off){background:var(--red)}
+@media (hover:hover){.adv-cards .car-btn.next:not(.off):hover{background:var(--red-hover)}}
 
 /* ---------- Адаптив ---------- */
 @media (max-width:1100px){
@@ -111,6 +125,9 @@
   .faq-grid{grid-template-columns:minmax(0,1fr);gap:26px}
   .faq-side{position:static}
   .fx-list{gap:22px 36px}
+  .has-cards .adv-list{display:none}
+  .adv-cards{display:block}
+  .adv-cards .car-view{margin-top:28px}
 }
 @media (max-width:560px){
   .ab-btns{display:grid;grid-template-columns:1fr;justify-self:stretch;width:100%;gap:10px}
@@ -119,11 +136,13 @@
   .ab-hero .hero-in{transform:none}
   .ab-hero .wrap{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
   .ab-fill{font-size:22px;line-height:1.2}
+  .ab-facts{--sh:.8;--tail:1;margin-top:calc(60 * var(--u) + 20px)}
   .fx-in{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
-  .fx-list{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+  .fx-list{display:grid;grid-template-columns:1fr;gap:16px}
   .fx b{font-size:52px}
   .fx span{font-size:13.5px;margin-top:8px}
-  .faq-t{font-size:28px}
+  .faq-t{font-size:34px}
+  .adv-card{flex-basis:calc(100% - 48px);scroll-snap-align:start}
   .faq-x{font-size:14px}
   .faq-q{min-height:61px;padding:13px 13px 13px 18px;font-size:15px;gap:12px}
   .faq-plus{width:34px;height:34px}
