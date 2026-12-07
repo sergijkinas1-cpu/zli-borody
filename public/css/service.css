@@ -25,3 +25,27 @@
   .sp-facts dd{font-size:19px}
   .sp-hero .ab-btns{display:grid;grid-template-columns:1fr;width:80%}
 }
+
+/* Блок «Маска». Слово на весь екран, крізь літери видно відео залу. При скролі камера влітає в літеру, далі текст заливається по словах */
+.b1{position:relative;height:420vh;margin-top:var(--gap)}
+.b1-pin{position:sticky;top:0;height:100vh;height:var(--vh0,100svh);overflow:hidden}
+.b1-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.35) saturate(1.1)}
+.b1-mask{position:absolute;inset:0;background:var(--bg);display:grid;place-items:center;mix-blend-mode:multiply;will-change:transform}
+.b1-word{font-family:var(--head);font-weight:700;text-transform:uppercase;color:#fff;font-size:23vw;line-height:.8;letter-spacing:-.01em;white-space:nowrap;transform:translateY(-.02em)}
+.b1-sub{position:absolute;left:0;right:0;bottom:7vh;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:14px;color:#a3a3a3}
+.b1-sub i{width:1px;height:46px;background:linear-gradient(#a3a3a3,transparent)}
+.b1-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.92),rgba(10,10,10,.7) 60%,rgba(10,10,10,.45));opacity:0}
+.b1-txt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0}
+.b1-k{display:inline-block;background:var(--red);padding:6px 10px;font-size:14px;font-weight:500;margin-bottom:28px}
+.b1-t{margin:0;max-width:1180px;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:clamp(30px,calc(60 * var(--u)),60px);line-height:1.12}
+.b1-t em{font-style:normal}
+.b1-t .w{color:rgba(255,255,255,calc(.18 + .82 * var(--t,0)))}
+.b1-t em .w{color:rgba(226,0,17,calc(.3 + .7 * var(--t,0)))}
+@media (max-width:560px){
+  .b1{height:340vh}
+  .b1-word{font-size:24vw}
+  .b1-t{font-size:26px;line-height:1.15}
+  .b1-k{margin-bottom:18px;font-size:13px}
+  .b1-sub{bottom:calc(6vh + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){.b1{height:auto}.b1-pin{position:relative}}

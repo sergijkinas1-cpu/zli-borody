@@ -291,6 +291,19 @@ const SECTIONS = [
       { row: [{ t: 'text', k: 'haircutPage.hero.timeLabel', label: 'Підпис', max: 20 }, { t: 'text', k: 'haircutPage.hero.time', label: 'Тривалість', max: 16 }] },
     ] },
   ] },
+  { id: 'haircutMask', title: 'Маска «Стрижка»', desc: 'Велике слово, крізь літери видно відео залу. При скролі камера влітає в одну літеру, а потім з\'являється текст, що заливається по словах', path: '/cholovicha-stryzhka', anchor: 'about-service', keys: ['haircutPage.mask'], groups: [
+    { fields: [
+      { t: 'toggle', k: 'haircutPage.mask.enabled', label: 'Показувати блок' },
+      { t: 'text', k: 'haircutPage.mask.word', label: 'Слово-маска', max: 12, hint: 'Літеру, в яку влітає камера, візьміть у квадратні дужки, наприклад Стри[ж]ка. Найкраще підходить літера з великим просвітом' },
+      { t: 'text', k: 'haircutPage.mask.hint', label: 'Підказка внизу', max: 40, hint: 'Порожнє поле ховає підказку' },
+      { t: 'text', k: 'haircutPage.mask.label', label: 'Червона мітка над текстом', max: 24 },
+      { t: 'heading', k: 'haircutPage.mask.text', label: 'Текст', max: 260, lines: 5, line: 60, hint: HEAD_HINT },
+    ] },
+    { group: 'Фон', fields: [
+      { t: 'video', k: 'haircutPage.mask.video', label: 'Відео крізь літери', hint: 'MP4 до 30 МБ, без звуку' },
+      { t: 'image', k: 'haircutPage.mask.poster', label: 'Фото, поки вантажиться відео', maxPx: 1920 },
+    ] },
+  ] },
   { id: 'haircutGallery', title: 'Галерея', desc: 'Карусель з фото стрижок і кнопка запису', path: '/cholovicha-stryzhka', anchor: 'works', keys: ['haircutPage.gallery'], groups: [
     { fields: [{ t: 'heading', k: 'haircutPage.gallery.title', label: 'Заголовок', max: 44, lines: 2, line: 26, hint: HEAD_HINT }, { t: 'textarea', k: 'haircutPage.gallery.lead', label: 'Опис', max: 160, lines: 2, cls: 'short' }] },
     { fields: [{ t: 'list', k: 'haircutPage.gallery.items', label: 'Фото робіт', pic: 'image', title: (it, i) => `Фото ${i + 1}`, add: 'Додати фото', blank: { image: '', alt: '' }, fields: [
@@ -749,7 +762,7 @@ function shrinkToast(info) {
 }
 
 // Фото, що вже є на сайті, теж доступні для вибору
-const BUILTIN = ['/hero-poster.jpg', '/img/about.jpg', '/img/about-inline.jpg', '/img/card-result.jpg', '/img/card-service.jpg', '/img/work-1.jpg', '/img/work-2.jpg', '/img/work-3.jpg', '/img/work-4.jpg', '/img/team-1.jpg', '/img/marquee-unit.png', '/about/hero-poster.jpg', '/about/facts-poster.jpg', '/svc/haircut-hero.jpg', '/blog/img/post-1.jpg', '/blog/img/post-2.jpg', '/blog/img/post-3.jpg', '/blog/img/post-4.jpg', '/blog/img/article-hall.jpg'].map((url) => ({ url, name: url.split('/').pop(), type: 'image/' + (url.endsWith('png') ? 'png' : 'jpeg'), builtin: true }));
+const BUILTIN = ['/hero-poster.jpg', '/img/about.jpg', '/img/about-inline.jpg', '/img/card-result.jpg', '/img/card-service.jpg', '/img/work-1.jpg', '/img/work-2.jpg', '/img/work-3.jpg', '/img/work-4.jpg', '/img/team-1.jpg', '/img/marquee-unit.png', '/about/hero-poster.jpg', '/about/facts-poster.jpg', '/svc/haircut-hero.jpg', '/svc/zal-poster.jpg', '/blog/img/post-1.jpg', '/blog/img/post-2.jpg', '/blog/img/post-3.jpg', '/blog/img/post-4.jpg', '/blog/img/article-hall.jpg'].map((url) => ({ url, name: url.split('/').pop(), type: 'image/' + (url.endsWith('png') ? 'png' : 'jpeg'), builtin: true }));
 const BUILTIN_VID = [{ url: '/hero.mp4', name: 'hero.mp4', type: 'video/mp4', builtin: true }, { url: '/about/hero.mp4', name: 'about-hero.mp4', type: 'video/mp4', builtin: true }, { url: '/about/facts.mp4', name: 'about-facts.mp4', type: 'video/mp4', builtin: true }];
 async function pickMedia(kind, upOpts, note) {
   let items = [];
