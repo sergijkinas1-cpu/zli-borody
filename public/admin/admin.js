@@ -96,7 +96,7 @@ function set(obj, path, v) { const ks = path.split('.'); const last = ks.pop(); 
 /* ---------------- Схема розділів ---------------- */
 const SITE_LINKS = [
   ['#top', 'Початок головної'], ['#advantages', 'Блок «Переваги» на головній'], ['#services', 'Блок «Наші послуги»'], ['#works', 'Блок «Наші роботи»'], ['#team', 'Блок «Команда»'], ['#contacts', 'Блок «Де нас знайти»'], ['#about', 'Блок «Про нас»'],
-  ['/', 'Головна сторінка'], ['/about', 'Сторінка «Про нас»'], ['/cholovicha-stryzhka', 'Сторінка «Чоловіча стрижка»'], ['/blog', 'Блог'], ['/privacy', 'Політика конфіденційності'], ['/oferta', 'Договір оферти'],
+  ['/', 'Головна сторінка'], ['/about', 'Сторінка «Про нас»'], ['/cholovicha-stryzhka', 'Сторінка «Чоловіча стрижка»'], ['/hodyna-u-krisli', 'Сторінка «Година у кріслі»'], ['/blog', 'Блог'], ['/privacy', 'Політика конфіденційності'], ['/oferta', 'Договір оферти'],
 ];
 const btnFields = (base) => ({ group: 'Кнопка запису', hint: 'Порожні поля беруть текст і посилання з розділу «Контакти і запис»', fields: [
   { t: 'text', k: base + '.btnLabel', label: 'Текст кнопки', max: 24, ph: () => S.content.settings.bookingLabel },
@@ -303,6 +303,21 @@ const SECTIONS = [
       { t: 'video', k: 'haircutPage.mask.video', label: 'Відео крізь літери', hint: 'MP4 до 30 МБ, без звуку' },
       { t: 'image', k: 'haircutPage.mask.poster', label: 'Фото, поки вантажиться відео', maxPx: 1920 },
     ] },
+  ] },
+  { id: 'haircutTimeline', title: 'Година у кріслі', desc: 'Окрема прихована сторінка angrybeards.com.ua/hodyna-u-krisli. Етапи візиту з фото, лічильник хвилин і лінійка часу. Нижче на ній галерея і запитання цієї послуги', path: '/hodyna-u-krisli', anchor: 'steps', keys: ['haircutPage.timeline'], groups: [
+    { fields: [
+      { t: 'heading', k: 'haircutPage.timeline.title', label: 'Заголовок', max: 30, lines: 2, line: 16, hint: HEAD_HINT },
+      { row: [{ t: 'text', k: 'haircutPage.timeline.total', label: 'Тривалість візиту, хв', max: 3 }, { t: 'text', k: 'haircutPage.timeline.unit', label: 'Одиниця', max: 6 }] },
+      { t: 'text', k: 'haircutPage.timeline.seoTitle', label: 'Заголовок вкладки', max: 70 },
+    ] },
+    { fields: [{ t: 'list', k: 'haircutPage.timeline.stages', label: 'Етапи', max: 8, pic: 'image', title: (it) => it.name || 'Новий етап', add: 'Додати етап', blank: { from: '', to: '', chip: '', name: 'Новий етап', text: '', image: '', alt: '' }, fields: [
+      { t: 'text', k: 'name', label: 'Назва етапу', max: 14 },
+      { row: [{ t: 'text', k: 'from', label: 'Початок, хв', max: 3 }, { t: 'text', k: 'to', label: 'Кінець, хв', max: 3 }] },
+      { t: 'text', k: 'chip', label: 'Червона мітка', max: 16, hint: 'Порожнє поле покаже час етапу, наприклад 15–45 хв' },
+      { t: 'heading', k: 'text', label: 'Опис', max: 140, lines: 3, line: 50, hint: HEAD_HINT },
+      { t: 'image', k: 'image', label: 'Фото етапу', maxPx: 1920 },
+      { t: 'text', k: 'alt', label: 'Опис фото для Google', max: 90 },
+    ] }] },
   ] },
   { id: 'haircutGallery', title: 'Галерея', desc: 'Карусель з фото стрижок і кнопка запису', path: '/cholovicha-stryzhka', anchor: 'works', keys: ['haircutPage.gallery'], groups: [
     { fields: [{ t: 'heading', k: 'haircutPage.gallery.title', label: 'Заголовок', max: 44, lines: 2, line: 26, hint: HEAD_HINT }, { t: 'textarea', k: 'haircutPage.gallery.lead', label: 'Опис', max: 160, lines: 2, cls: 'short' }] },

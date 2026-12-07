@@ -25,6 +25,10 @@
       "destination": "/api/page?p=haircut"
     },
     {
+      "source": "/hodyna-u-krisli",
+      "destination": "/api/page?p=timeline"
+    },
+    {
       "source": "/privacy",
       "destination": "/api/page?p=privacy"
     },
