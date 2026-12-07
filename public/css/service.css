@@ -10,7 +10,7 @@
 .sp-works .lead{max-width:640px;text-wrap:balance}
 /* Опис на першому екрані у три рівні рядки, кнопки однакової ширини */
 .sp-hero .hero-in p{max-width:500px}
-.sp-hero .ab-btns{display:grid;grid-template-columns:1fr 1fr;width:max-content}
+.sp-hero .ab-btns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content}
 @media (max-width:560px){.sp-works .lead br{display:none}}
 
 @media (max-width:1100px){
@@ -19,11 +19,12 @@
 @media (max-width:560px){
   .sp-hero{background-position:58% 30%}
   .sp-hero .wrap{gap:20px}
+  .sp-hero .hero-in{width:100%}
   .sp-facts{width:100%}
   .sp-facts div{flex:1;padding:12px 14px}
   .sp-facts dt{font-size:11px}
   .sp-facts dd{font-size:19px}
-  .sp-hero .ab-btns{display:grid;grid-template-columns:1fr;width:80%}
+  .sp-hero .ab-btns{display:grid;grid-auto-flow:row;grid-template-columns:1fr;width:80%}
 }
 
 /* Блок «Маска». Слово на весь екран, крізь літери видно відео залу. При скролі камера влітає в літеру, далі текст заливається по словах */
