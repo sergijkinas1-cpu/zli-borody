@@ -153,7 +153,7 @@
   .fx-media::after{background:linear-gradient(0deg,rgba(8,8,8,.92),rgba(8,8,8,.6) 40%,rgba(8,8,8,.2) 70%,rgba(8,8,8,0) 88%),linear-gradient(90deg,rgba(8,8,8,.5),rgba(8,8,8,0) 75%)}
   .fx-media{will-change:clip-path}
   /* Послуги на телефоні трохи ближче до відео */
-  .ab-facts + .services{margin-top:-16px}
+  .ab-facts + .services{margin-top:-6px}
   .fx-media video{will-change:transform;backface-visibility:hidden}
   .faq-t{font-size:34px}
   .adv-card{flex-basis:calc(100% - 48px);scroll-snap-align:start}
