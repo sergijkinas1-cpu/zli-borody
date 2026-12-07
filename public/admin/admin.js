@@ -304,8 +304,9 @@ const SECTIONS = [
       { t: 'image', k: 'haircutPage.mask.poster', label: 'Фото, поки вантажиться відео', maxPx: 1920 },
     ] },
   ] },
-  { id: 'haircutTimeline', title: 'Година у кріслі', desc: 'Окрема прихована сторінка angrybeards.com.ua/hodyna-u-krisli. Етапи візиту з фото, лічильник хвилин і лінійка часу. Нижче на ній галерея і запитання цієї послуги', path: '/hodyna-u-krisli', anchor: 'steps', keys: ['haircutPage.timeline'], groups: [
+  { id: 'haircutTimeline', title: 'Година у кріслі', desc: 'Третій блок сторінки. Етапи візиту з фото, лічильник хвилин і лінійка часу. Блок також відкривається окремо за посиланням angrybeards.com.ua/hodyna-u-krisli', path: '/cholovicha-stryzhka', anchor: 'steps', keys: ['haircutPage.timeline'], groups: [
     { fields: [
+      { t: 'toggle', k: 'haircutPage.timeline.enabled', label: 'Показувати блок на сторінці' },
       { t: 'heading', k: 'haircutPage.timeline.title', label: 'Заголовок', max: 30, lines: 2, line: 16, hint: HEAD_HINT },
       { row: [{ t: 'text', k: 'haircutPage.timeline.total', label: 'Тривалість візиту, хв', max: 3 }, { t: 'text', k: 'haircutPage.timeline.unit', label: 'Одиниця', max: 6 }] },
       { t: 'text', k: 'haircutPage.timeline.seoTitle', label: 'Заголовок вкладки', max: 70 },
