@@ -143,6 +143,8 @@
   /* Як у Huxley. Відео під шапкою майже на весь екран, з тонкими полями по боках */
   .fx-stage{top:var(--hh,68px);height:calc(var(--vh0,100svh) - var(--hh,68px))}
   .fx-media{will-change:clip-path}
+  /* Послуги на телефоні трохи ближче до відео */
+  .ab-facts + .services{margin-top:-26px}
   .fx-media video{will-change:transform;backface-visibility:hidden}
   .faq-t{font-size:34px}
   .adv-card{flex-basis:calc(100% - 48px);scroll-snap-align:start}
