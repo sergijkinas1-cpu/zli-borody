@@ -1,0 +1,99 @@
+/* Сторінка послуги. Перший екран з фото, справа плашка з вартістю і тривалістю */
+.sp-hero{background-position:50% 62%}
+.sp-hero .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.sp-facts{display:flex;flex:none;margin:0;background:rgba(18,18,18,.55);-webkit-backdrop-filter:blur(28px) saturate(1.2);backdrop-filter:blur(28px) saturate(1.2)}
+.sp-facts div{padding:18px 28px;border-left:1px solid rgba(255,255,255,.08)}
+.sp-facts div:first-child{border-left:0}
+.sp-facts dt{font-size:13px;color:#a3a3a3}
+.sp-facts dd{margin:6px 0 0;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:26px;line-height:1.1;white-space:nowrap}
+.sp-facts div:first-child dd{color:var(--red)}
+.sp-works .lead{max-width:640px;text-wrap:balance}
+/* Опис на першому екрані у три рівні рядки, кнопки однакової ширини */
+.sp-hero .hero-in p{max-width:500px}
+.sp-hero .ab-btns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content}
+@media (max-width:560px){.sp-works .lead br{display:none}}
+
+@media (max-width:1100px){
+  .sp-hero .wrap{flex-direction:column;align-items:flex-start;gap:28px}
+}
+@media (max-width:560px){
+  .sp-hero{background-position:58% 30%}
+  .sp-hero .wrap{gap:20px}
+  .sp-hero .hero-in{width:100%}
+  .sp-facts{width:100%}
+  .sp-facts div{flex:1;padding:12px 14px}
+  .sp-facts dt{font-size:11px}
+  .sp-facts dd{font-size:19px}
+  .sp-hero .ab-btns{display:grid;grid-auto-flow:row;grid-template-columns:1fr;width:80%}
+}
+
+/* Година у кріслі. Етапи візиту, лічильник хвилин і лінійка часу */
+.s1{position:relative;height:600vh}
+.s1-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.s1-ph{position:absolute;top:0;bottom:0;right:0;width:52%}
+.s1-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity .9s var(--ease),transform 6s linear}
+.s1-ph img.on{opacity:1;transform:scale(1)}
+.s1-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 48%,rgba(20,20,20,.55) 60%,rgba(20,20,20,0) 78%),linear-gradient(0deg,var(--bg),rgba(20,20,20,0) 30%)}
+.s1-in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;padding-top:calc(var(--hh,96px) + 28px);padding-bottom:40px}
+.s1-t{font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:clamp(36px,calc(52 * var(--u)),52px);line-height:1.1;margin:0}
+.s1-t em{font-style:normal;color:var(--red)}
+.s1-lead{margin:14px 0 0;max-width:420px;color:#bdbdbd;font-size:16px;line-height:1.5}
+.s1-num{grid-column:2;grid-row:1/3;display:flex;align-items:baseline;gap:12px;align-self:center;margin-right:2vw;text-shadow:0 10px 40px rgba(0,0,0,.4)}
+.s1-num b{font-family:var(--head);font-weight:700;font-size:min(30vh,300px);line-height:.8;color:transparent;-webkit-text-stroke:2px #fff;font-variant-numeric:tabular-nums}
+.s1-num span{font-family:var(--head);font-weight:600;font-size:48px;text-transform:uppercase;color:var(--red)}
+.s1-sts{grid-column:1;grid-row:2;display:grid;align-self:center;max-width:600px}
+.s1-st{grid-area:1/1;opacity:0;transform:translateY(30px);transition:opacity .5s var(--ease),transform .7s var(--ease);pointer-events:none}
+.s1-st.on{opacity:1;transform:none}
+.s1-k{display:inline-block;background:var(--red);padding:6px 10px;font-size:14px;font-weight:500}
+.s1-st h3{margin:20px 0 0;font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:clamp(56px,calc(110 * var(--u)),110px);line-height:.95}
+.s1-p{margin:22px 0 0;font-family:var(--head);font-weight:500;text-transform:uppercase;font-size:28px;line-height:1.2;text-wrap:balance}
+.s1-p .w{color:rgba(255,255,255,calc(.22 + .78 * var(--t,0)))}
+.s1-p em{font-style:normal}
+.s1-p em .w{color:rgba(226,0,17,calc(.3 + .7 * var(--t,0)))}
+.s1-tl{grid-column:1/-1;grid-row:3;margin-top:24px}
+.s1-labs{position:relative;height:26px}
+.s1-labs span{position:absolute;top:0;padding-left:8px;font-size:13px;font-weight:500;color:#6d6d6d;white-space:nowrap;border-left:1px solid #3a3a3a;transition:color .3s,border-color .3s}
+.s1-labs span.on{color:#fff;border-color:var(--red)}
+.s1-ruler{position:relative;height:30px;margin-top:6px}
+.s1-ruler i{position:absolute;bottom:0;width:1px;height:10px;background:#444}
+.s1-ruler i.b{height:18px;background:#777}
+.s1-ruler b{display:none}
+.s1-ruler u{position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:0}
+.s1-ruler em{position:absolute;bottom:0;width:3px;height:30px;margin-left:-1px;background:var(--red);left:0}
+.s1-ruler em::after{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;background:var(--red);transform:rotate(45deg)}
+.s1-ends{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:#6d6d6d}
+.s1 + .sp-works{margin-top:0}
+@media (max-width:1100px){
+  .s1-num b{font-size:min(24vh,200px)}
+  .s1-num span{font-size:36px}
+  .s1-p{font-size:22px}
+}
+/* Мобільна версія. Фото зверху на всю ширину, лічильник на фото, текст етапу і лінійка знизу */
+@media (max-width:860px){
+  .s1{height:520vh}
+  .s1-ph{width:100%;height:56%}
+  .s1-shade{background:linear-gradient(0deg,var(--bg) 44%,rgba(20,20,20,.6) 56%,rgba(20,20,20,0) 72%),linear-gradient(180deg,rgba(20,20,20,.75),rgba(20,20,20,0) 26%)}
+  .s1-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;padding-top:calc(var(--hh,68px) + 18px);padding-bottom:24px}
+  .s1-head{grid-column:1/-1;grid-row:1}
+  .s1-num{grid-column:2;grid-row:2;align-self:end;margin:0 0 18px;gap:6px}
+  .s1-num b{font-size:96px;-webkit-text-stroke:1.5px #fff}
+  .s1-num span{font-size:26px}
+  .s1-sts{grid-column:1/-1;grid-row:3;align-self:end;max-width:none}
+  .s1-st h3{margin-top:14px;font-size:44px}
+  .s1-p{margin-top:12px;font-size:18px;line-height:1.25}
+  .s1-tl{grid-row:4;margin-top:22px}
+  .s1-labs{display:none}
+  .s1-ruler{height:24px}
+  .s1-ruler i{height:7px}
+  .s1-ruler i.b{height:12px}
+  .s1-ruler b{display:block;position:absolute;bottom:0;width:2px;height:24px;margin-left:-1px;background:#9a9a9a}
+  .s1-ruler em{height:24px}
+  .s1-ends{margin-top:8px}
+}
+@media (max-width:560px){
+  .s1-t{font-size:34px}
+  .s1-num b{font-size:84px}
+  .s1-st h3{font-size:40px}
+  .s1-p{font-size:17px}
+  .s1-k{font-size:13px;padding:5px 9px}
+}

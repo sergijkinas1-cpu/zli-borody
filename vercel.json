@@ -9,6 +9,30 @@
   },
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/page?p=sitemap"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/page?p=robots"
+    },
+    {
+      "source": "/about",
+      "destination": "/api/page?p=about"
+    },
+    {
+      "source": "/hodyna-u-krisli",
+      "destination": "/api/page?p=timeline"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/api/page?p=privacy"
+    },
+    {
+      "source": "/oferta",
+      "destination": "/api/page?p=oferta"
+    },
+    {
       "source": "/",
       "destination": "/api/page?p=home"
     },
@@ -39,6 +63,10 @@
     {
       "source": "/admin",
       "destination": "/admin/index.html"
+    },
+    {
+      "source": "/:slug",
+      "destination": "/api/page?p=service&slug=:slug"
     }
   ],
   "headers": [
@@ -69,6 +97,24 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(img|blog/img)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
         }
       ]
     }
