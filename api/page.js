@@ -19,7 +19,7 @@ export default {
     }
     const path = p === 'blog' ? '/blog' + (u.searchParams.get('page') ? `?page=${u.searchParams.get('page')}` : '')
       : p === 'post' ? '/blog/' + (u.searchParams.get('slug') || '')
-      : p === 'about' ? '/about' : p === 'haircut' ? '/cholovicha-stryzhka' : p === 'timeline' ? '/hodyna-u-krisli' : p === 'privacy' ? '/privacy' : p === 'oferta' ? '/oferta' : '/';
+      : p === 'about' ? '/about' : p === 'haircut' ? '/cholovicha-stryzhka' : p === 'service' ? '/' + String(u.searchParams.get('slug') || '').replace(/[^a-z0-9-]/g, '') : p === 'timeline' ? '/hodyna-u-krisli' : p === 'privacy' ? '/privacy' : p === 'oferta' ? '/oferta' : '/';
     try {
       const { content } = await getPublished();
       const { status, html } = renderPath(content, path, { origin });

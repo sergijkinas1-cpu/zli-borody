@@ -21,10 +21,6 @@
       "destination": "/api/page?p=about"
     },
     {
-      "source": "/cholovicha-stryzhka",
-      "destination": "/api/page?p=haircut"
-    },
-    {
       "source": "/hodyna-u-krisli",
       "destination": "/api/page?p=timeline"
     },
@@ -67,6 +63,10 @@
     {
       "source": "/admin",
       "destination": "/admin/index.html"
+    },
+    {
+      "source": "/:slug",
+      "destination": "/api/page?p=service&slug=:slug"
     }
   ],
   "headers": [

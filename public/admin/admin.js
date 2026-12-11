@@ -96,16 +96,18 @@ function set(obj, path, v) { const ks = path.split('.'); const last = ks.pop(); 
 /* ---------------- Схема розділів ---------------- */
 const SITE_LINKS = [
   ['#top', 'Початок головної'], ['#advantages', 'Блок «Переваги» на головній'], ['#services', 'Блок «Наші послуги»'], ['#works', 'Блок «Наші роботи»'], ['#team', 'Блок «Команда»'], ['#contacts', 'Блок «Де нас знайти»'], ['#about', 'Блок «Про нас»'],
-  ['/', 'Головна сторінка'], ['/about', 'Сторінка «Про нас»'], ['/cholovicha-stryzhka', 'Сторінка «Чоловіча стрижка»'], ['/hodyna-u-krisli', 'Сторінка «Година у кріслі»'], ['/blog', 'Блог'], ['/privacy', 'Політика конфіденційності'], ['/oferta', 'Договір оферти'],
+  ['/', 'Головна сторінка'], ['/about', 'Сторінка «Про нас»'], ['/hodyna-u-krisli', 'Сторінка «Година у кріслі»'], ['/blog', 'Блог'], ['/privacy', 'Політика конфіденційності'], ['/oferta', 'Договір оферти'],
 ];
 const btnFields = (base) => ({ group: 'Кнопка запису', hint: 'Порожні поля беруть текст і посилання з розділу «Контакти і запис»', fields: [
   { t: 'text', k: base + '.btnLabel', label: 'Текст кнопки', max: 24, ph: () => S.content.settings.bookingLabel },
   { t: 'link', k: base + '.btnUrl', label: 'Посилання кнопки', ph: () => S.content.settings.bookingUrl },
 ] });
 const vis = (v) => String(v ?? '').replace(/[*~\n]/g, '');
+// Перемикач показу блоку. Однаковий для всіх блоків сторінок «Про нас» і послуг
+const blockToggle = (base) => ({ t: 'toggle', k: base + '.enabled', label: 'Показувати блок на сторінці', hint: 'Вимкнений блок ховається з сайту, але всі тексти і фото в ньому зберігаються' });
 const HEAD_HINT = 'Виділіть слово і натисніть «Червоним», щоб виділити його кольором. Enter переносить рядок';
 
-const SECTIONS = [
+const BASE_SECTIONS = [
   { h: 'Загальне' },
   { id: 'settings', title: 'Контакти і запис', desc: 'Телефон, адреса, соцмережі і кнопка запису. Змінюєте тут, і вони змінюються всюди на сайті', path: '/', anchor: 'hdr', keys: ['settings.brand1', 'settings.brand2', 'settings.phone', 'settings.address', 'settings.mapUrl', 'settings.hours', 'settings.email', 'settings.instagram', 'settings.telegram', 'settings.viber', 'settings.tiktok', 'settings.facebook', 'settings.bookingLabel', 'settings.bookingUrl'], groups: [
     { group: 'Логотип', fields: [{ row: [{ t: 'text', k: 'settings.brand1', label: 'Перше слово', max: 8 }, { t: 'text', k: 'settings.brand2', label: 'Червоне слово', max: 10 }] }] },
@@ -208,9 +210,11 @@ const SECTIONS = [
     btnFields('footer'),
   ] },
   { h: 'Сторінка «Про нас»' },
-  { id: 'aboutShow', title: 'Показ сторінки', desc: 'Сторінка angrybeards.com.ua/about. Поки показ вимкнено, вона відкривається лише за прямим посиланням і прихована від Google', path: '/about', anchor: 'top', keys: ['aboutPage.enabled'], groups: [
+  { id: 'aboutShow', title: 'Показ і пошук', desc: 'Сторінка angrybeards.com.ua/about. Поки показ вимкнено, вона відкривається лише за прямим посиланням і прихована від Google', path: '/about', anchor: 'top', keys: ['aboutPage.enabled', 'aboutPage.seoTitle', 'aboutPage.seoDescription'], groups: [
     { fields: [
       { t: 'toggle', k: 'aboutPage.enabled', label: 'Показувати сторінку на сайті', hint: 'Увімкнено, пункт меню «Про нас» веде на цю сторінку, і вона з\'являється в карті сайту для Google. Вимкнено, сторінка прихована, а «Про нас» веде до блоку на головній' },
+      { t: 'text', k: 'aboutPage.seoTitle', label: 'Заголовок для Google', max: 70 },
+      { t: 'textarea', k: 'aboutPage.seoDescription', label: 'Опис для Google', max: 170, lines: 2, cls: 'short', hint: 'Порожнє поле візьме початок тексту про нас' },
       { t: 'note', text: 'Блоки «Наші послуги» і «Барбери» на цій сторінці ті самі, що на головній. Змінюйте їх у розділах «Наші послуги» і «Команда», і вони зміняться в обох місцях. Шапка і футер теж спільні' },
     ] },
   ] },
@@ -232,9 +236,10 @@ const SECTIONS = [
     ] },
   ] },
   { id: 'aboutIntro', title: 'Текст про нас', desc: 'Великий текст, який при прокрутці заливається білим слово за словом', path: '/about', anchor: 'intro', keys: ['aboutPage.intro'], groups: [
-    { fields: [{ t: 'textarea', k: 'aboutPage.intro.text', label: 'Текст', max: 300, cls: 'tall' }] },
+    { fields: [blockToggle('aboutPage.intro'), { t: 'textarea', k: 'aboutPage.intro.text', label: 'Текст', max: 300, cls: 'tall' }] },
   ] },
   { id: 'aboutFacts', title: 'Факти з відео', desc: 'Відео спершу маленьке, при прокрутці розкривається на весь екран, а цифри рахуються від нуля', path: '/about', anchor: 'facts', keys: ['aboutPage.facts'], groups: [
+    { fields: [blockToggle('aboutPage.facts')] },
     { fields: [{ t: 'list', k: 'aboutPage.facts.items', label: 'Факти', max: 4, title: (it) => [it.value, it.label].filter(Boolean).join(' · ') || 'Новий факт', add: 'Додати факт', blank: { value: '100+', label: 'Підпис' }, fields: [
       { row: [{ t: 'text', k: 'value', label: 'Число', max: 8, hint: 'Наприклад, 5+, 80% або 5000+' }, { t: 'text', k: 'label', label: 'Підпис', max: 28 }] },
     ] }] },
@@ -245,6 +250,7 @@ const SECTIONS = [
   ] },
   { id: 'aboutAdv', title: 'Чим ми кращі', desc: 'Пронумеровані рядки. На комп\'ютері за курсором їде нахилене фото, а наведений рядок стає червоним. На телефоні картки з фото', path: '/about', anchor: 'why-us', keys: ['aboutPage.adv'], groups: [
     { fields: [
+      blockToggle('aboutPage.adv'),
       { t: 'heading', k: 'aboutPage.adv.title', label: 'Заголовок', max: 50, lines: 3, line: 22, hint: HEAD_HINT },
       { t: 'image', k: 'aboutPage.adv.photo', label: 'Фото', ratio: '347/375', px: [347, 375], hint: 'Спільне фото для всіх рядків. Для окремого рядка можна поставити своє фото нижче' },
       { t: 'toggle', k: 'aboutPage.adv.mobileList', label: 'На телефоні показувати списком', hint: 'Вимкнено, на телефоні переваги йдуть картками з фото, які гортаються стрілками. Увімкнено, повертається попередній вигляд списком' },
@@ -257,6 +263,7 @@ const SECTIONS = [
   ] },
   { id: 'aboutFaq', title: 'Запитання', desc: 'Заголовок зліва липне під шапкою, справа список запитань, що розкриваються', path: '/about', anchor: 'faq', keys: ['aboutPage.faq'], groups: [
     { fields: [
+      blockToggle('aboutPage.faq'),
       { t: 'heading', k: 'aboutPage.faq.title', label: 'Заголовок', max: 40, lines: 2, line: 20, hint: HEAD_HINT },
       { t: 'textarea', k: 'aboutPage.faq.text', label: 'Опис', max: 200, lines: 2, cls: 'short' },
     ] },
@@ -265,65 +272,8 @@ const SECTIONS = [
       { t: 'textarea', k: 'a', label: 'Відповідь', max: 600, cls: 'tall' },
     ] }] },
   ] },
-  { h: 'Сторінка «Чоловіча стрижка»' },
-  { id: 'haircutShow', title: 'Показ і пошук', desc: 'Сторінка angrybeards.com.ua/cholovicha-stryzhka. Поки показ вимкнено, вона відкривається лише за прямим посиланням і прихована від Google', path: '/cholovicha-stryzhka', anchor: 'top', keys: ['haircutPage.enabled', 'haircutPage.seoTitle', 'haircutPage.seoDescription'], groups: [
-    { fields: [
-      { t: 'toggle', k: 'haircutPage.enabled', label: 'Показувати сторінку на сайті', hint: 'Увімкнено, сторінка з\'являється в карті сайту для Google. Вимкнено, сторінка прихована' },
-      { t: 'text', k: 'haircutPage.seoTitle', label: 'Заголовок для Google', max: 70 },
-      { t: 'textarea', k: 'haircutPage.seoDescription', label: 'Опис для Google', max: 170, lines: 2, cls: 'short' },
-    ] },
-  ] },
-  { id: 'haircutHero', title: 'Перший екран', desc: 'Фото на фоні, заголовок, дві кнопки і плашка з вартістю та тривалістю', path: '/cholovicha-stryzhka', anchor: 'top', keys: ['haircutPage.hero'], groups: [
-    { fields: [
-      { t: 'heading', k: 'haircutPage.hero.title', label: 'Заголовок', max: 30, lines: 2, line: 16, hint: HEAD_HINT },
-      { t: 'textarea', k: 'haircutPage.hero.text', label: 'Підзаголовок', max: 160, lines: 3, cls: 'short' },
-      { t: 'image', k: 'haircutPage.hero.image', label: 'Фото на фоні', maxPx: 2560 },
-    ] },
-    { group: 'Червона кнопка', hint: 'Порожні поля беруть текст і посилання з розділу «Контакти і запис»', fields: [
-      { t: 'text', k: 'haircutPage.hero.btnLabel', label: 'Текст кнопки', max: 24, ph: () => S.content.settings.bookingLabel },
-      { t: 'link', k: 'haircutPage.hero.btnUrl', label: 'Посилання кнопки', ph: () => S.content.settings.bookingUrl },
-    ] },
-    { group: 'Темна кнопка', hint: 'Порожній текст ховає кнопку', fields: [
-      { row: [{ t: 'text', k: 'haircutPage.hero.btn2Label', label: 'Текст кнопки', max: 24 }, { t: 'link', k: 'haircutPage.hero.btn2Url', label: 'Куди веде', ph: '#works' }] },
-    ] },
-    { group: 'Плашка справа', hint: 'Порожнє значення ховає пункт', fields: [
-      { row: [{ t: 'text', k: 'haircutPage.hero.priceLabel', label: 'Підпис', max: 20 }, { t: 'text', k: 'haircutPage.hero.price', label: 'Вартість', max: 16 }] },
-      { row: [{ t: 'text', k: 'haircutPage.hero.timeLabel', label: 'Підпис', max: 20 }, { t: 'text', k: 'haircutPage.hero.time', label: 'Тривалість', max: 16 }] },
-    ] },
-  ] },
-  { id: 'haircutTimeline', title: 'Година у кріслі', desc: 'Третій блок сторінки. Етапи візиту з фото, лічильник хвилин і лінійка часу. Блок також відкривається окремо за посиланням angrybeards.com.ua/hodyna-u-krisli', path: '/cholovicha-stryzhka', anchor: 'steps', keys: ['haircutPage.timeline'], groups: [
-    { fields: [
-      { t: 'toggle', k: 'haircutPage.timeline.enabled', label: 'Показувати блок на сторінці' },
-      { t: 'heading', k: 'haircutPage.timeline.title', label: 'Заголовок', max: 30, lines: 2, line: 16, hint: HEAD_HINT },
-      { row: [{ t: 'text', k: 'haircutPage.timeline.total', label: 'Тривалість візиту, хв', max: 3 }, { t: 'text', k: 'haircutPage.timeline.unit', label: 'Одиниця', max: 6 }] },
-      { t: 'text', k: 'haircutPage.timeline.seoTitle', label: 'Заголовок вкладки', max: 70 },
-    ] },
-    { fields: [{ t: 'list', k: 'haircutPage.timeline.stages', label: 'Етапи', max: 8, pic: 'image', title: (it) => it.name || 'Новий етап', add: 'Додати етап', blank: { from: '', to: '', chip: '', name: 'Новий етап', text: '', image: '', alt: '' }, fields: [
-      { t: 'text', k: 'name', label: 'Назва етапу', max: 14 },
-      { row: [{ t: 'text', k: 'from', label: 'Початок, хв', max: 3 }, { t: 'text', k: 'to', label: 'Кінець, хв', max: 3 }] },
-      { t: 'text', k: 'chip', label: 'Червона мітка', max: 16, hint: 'Порожнє поле покаже час етапу, наприклад 15–45 хв' },
-      { t: 'heading', k: 'text', label: 'Опис', max: 140, lines: 3, line: 50, hint: HEAD_HINT },
-      { t: 'image', k: 'image', label: 'Фото етапу', maxPx: 1920 },
-      { t: 'text', k: 'alt', label: 'Опис фото для Google', max: 90 },
-    ] }] },
-  ] },
-  { id: 'haircutGallery', title: 'Галерея', desc: 'Карусель з фото стрижок і кнопка запису', path: '/cholovicha-stryzhka', anchor: 'works', keys: ['haircutPage.gallery'], groups: [
-    { fields: [{ t: 'heading', k: 'haircutPage.gallery.title', label: 'Заголовок', max: 44, lines: 2, line: 26, hint: HEAD_HINT }, { t: 'textarea', k: 'haircutPage.gallery.lead', label: 'Опис', max: 160, lines: 2, cls: 'short' }] },
-    { fields: [{ t: 'list', k: 'haircutPage.gallery.items', label: 'Фото робіт', pic: 'image', title: (it, i) => `Фото ${i + 1}`, add: 'Додати фото', blank: { image: '', alt: '' }, fields: [
-      { t: 'image', k: 'image', label: 'Фото', ratio: '335/480', px: [335, 480], hint: 'На сайті 335 на 480 пікселів. Фото обріжеться автоматично по центру' },
-      { t: 'text', k: 'alt', label: 'Опис фото для Google', max: 90 },
-    ] }] },
-  ] },
-  { id: 'haircutFaq', title: 'Запитання', desc: 'Заголовок зліва, справа список запитань, що розкриваються. Запитання потрапляють у пошук Google', path: '/cholovicha-stryzhka', anchor: 'faq', keys: ['haircutPage.faq'], groups: [
-    { fields: [
-      { t: 'heading', k: 'haircutPage.faq.title', label: 'Заголовок', max: 40, lines: 2, line: 20, hint: HEAD_HINT },
-      { t: 'textarea', k: 'haircutPage.faq.text', label: 'Опис', max: 200, lines: 2, cls: 'short' },
-    ] },
-    { fields: [{ t: 'list', k: 'haircutPage.faq.items', label: 'Запитання', max: 20, title: (it) => it.q || 'Нове запитання', add: 'Додати запитання', blank: { q: 'Нове запитання', a: '' }, fields: [
-      { t: 'text', k: 'q', label: 'Запитання', max: 90 },
-      { t: 'textarea', k: 'a', label: 'Відповідь', max: 600, cls: 'tall' },
-    ] }] },
-  ] },
+  // Сторінки послуг. Розділи будуються з SERVICE_BLOCKS для вибраної послуги, див. svcSections()
+  { svc: true },
   { h: 'Блог' },
   { id: 'posts', title: 'Статті', desc: 'Створюйте, редагуйте і публікуйте статті', path: '/blog', keys: ['posts'], custom: renderPosts },
   { id: 'blog', title: 'Сторінка блогу', desc: 'Заголовок сторінки зі списком статей', path: '/blog', keys: ['blog'], groups: [
@@ -343,7 +293,188 @@ const SECTIONS = [
   { id: 'media', title: 'Медіатека', desc: 'Усі завантажені фото і відео', custom: renderMedia },
   { id: 'admins', title: 'Адміністратори', desc: 'Хто може входити в адмінку. Вхід лише через Google', custom: renderAdmins },
 ];
-const SEC = Object.fromEntries(SECTIONS.filter((s) => s.id).map((s) => [s.id, s]));
+let SECTIONS = [], SEC = {};
+
+/* ---------------- Сторінки послуг ---------------- */
+// Блоки сторінки послуги. Вони однакові для всіх послуг, змінюється лише вміст.
+// Новий блок додається одним записом тут, функцією в SERVICE_BLOCKS у lib/render.js і полем у defaults.json
+const SERVICE_BLOCKS = [
+  { id: 'svcHero', key: 'hero', title: 'Перший екран', desc: 'Фото на фоні, заголовок, дві кнопки і плашка з вартістю та тривалістю', anchor: 'top', groups: (b) => [
+    { fields: [
+      { t: 'heading', k: b + '.title', label: 'Заголовок', max: 30, lines: 2, line: 16, hint: HEAD_HINT },
+      { t: 'textarea', k: b + '.text', label: 'Підзаголовок', max: 160, lines: 3, cls: 'short' },
+      { t: 'image', k: b + '.image', label: 'Фото на фоні', maxPx: 2560 },
+    ] },
+    { group: 'Червона кнопка', hint: 'Порожні поля беруть текст і посилання з розділу «Контакти і запис»', fields: [
+      { t: 'text', k: b + '.btnLabel', label: 'Текст кнопки', max: 24, ph: () => S.content.settings.bookingLabel },
+      { t: 'link', k: b + '.btnUrl', label: 'Посилання кнопки', ph: () => S.content.settings.bookingUrl },
+    ] },
+    { group: 'Темна кнопка', hint: 'Порожній текст ховає кнопку', fields: [
+      { row: [{ t: 'text', k: b + '.btn2Label', label: 'Текст кнопки', max: 24 }, { t: 'link', k: b + '.btn2Url', label: 'Куди веде', ph: '#works' }] },
+    ] },
+    { group: 'Плашка справа', hint: 'Порожнє значення ховає пункт', fields: [
+      { row: [{ t: 'text', k: b + '.priceLabel', label: 'Підпис', max: 20 }, { t: 'text', k: b + '.price', label: 'Вартість', max: 16 }] },
+      { row: [{ t: 'text', k: b + '.timeLabel', label: 'Підпис', max: 20 }, { t: 'text', k: b + '.time', label: 'Тривалість', max: 16 }] },
+    ] },
+  ] },
+  { id: 'svcTimeline', key: 'timeline', title: 'Година у кріслі', desc: 'Етапи візиту з фото, лічильник хвилин і лінійка часу. Блок чоловічої стрижки також відкривається окремо за посиланням angrybeards.com.ua/hodyna-u-krisli', anchor: 'steps', groups: (b) => [
+    { fields: [
+      blockToggle(b),
+      { t: 'heading', k: b + '.title', label: 'Заголовок', max: 30, lines: 2, line: 16, hint: HEAD_HINT },
+      { row: [{ t: 'text', k: b + '.total', label: 'Тривалість візиту, хв', max: 3 }, { t: 'text', k: b + '.unit', label: 'Одиниця', max: 6 }] },
+      { t: 'text', k: b + '.seoTitle', label: 'Заголовок вкладки окремої сторінки', max: 70 },
+    ] },
+    { fields: [{ t: 'list', k: b + '.stages', label: 'Етапи', max: 8, pic: 'image', title: (it) => it.name || 'Новий етап', add: 'Додати етап', blank: { from: '', to: '', chip: '', name: 'Новий етап', text: '', image: '', alt: '' }, fields: [
+      { t: 'text', k: 'name', label: 'Назва етапу', max: 14 },
+      { row: [{ t: 'text', k: 'from', label: 'Початок, хв', max: 3 }, { t: 'text', k: 'to', label: 'Кінець, хв', max: 3 }] },
+      { t: 'text', k: 'chip', label: 'Червона мітка', max: 16, hint: 'Порожнє поле покаже час етапу, наприклад 15–45 хв' },
+      { t: 'heading', k: 'text', label: 'Опис', max: 140, lines: 3, line: 50, hint: HEAD_HINT },
+      { t: 'image', k: 'image', label: 'Фото етапу', maxPx: 1920 },
+      { t: 'text', k: 'alt', label: 'Опис фото для Google', max: 90 },
+    ] }] },
+  ] },
+  { id: 'svcGallery', key: 'gallery', title: 'Галерея', desc: 'Карусель з фото робіт і кнопка запису', anchor: 'works', groups: (b) => [
+    { fields: [blockToggle(b), { t: 'heading', k: b + '.title', label: 'Заголовок', max: 44, lines: 2, line: 26, hint: HEAD_HINT }, { t: 'textarea', k: b + '.lead', label: 'Опис', max: 160, lines: 2, cls: 'short' }] },
+    { fields: [{ t: 'list', k: b + '.items', label: 'Фото робіт', pic: 'image', title: (it, i) => `Фото ${i + 1}`, add: 'Додати фото', blank: { image: '', alt: '' }, fields: [
+      { t: 'image', k: 'image', label: 'Фото', ratio: '335/480', px: [335, 480], hint: 'На сайті 335 на 480 пікселів. Фото обріжеться автоматично по центру' },
+      { t: 'text', k: 'alt', label: 'Опис фото для Google', max: 90 },
+    ] }] },
+  ] },
+  { id: 'svcFaq', key: 'faq', title: 'Запитання', desc: 'Заголовок зліва, справа список запитань, що розкриваються. Запитання потрапляють у пошук Google', anchor: 'faq', groups: (b) => [
+    { fields: [
+      blockToggle(b),
+      { t: 'heading', k: b + '.title', label: 'Заголовок', max: 40, lines: 2, line: 20, hint: HEAD_HINT },
+      { t: 'textarea', k: b + '.text', label: 'Опис', max: 200, lines: 2, cls: 'short' },
+    ] },
+    { fields: [{ t: 'list', k: b + '.items', label: 'Запитання', max: 20, title: (it) => it.q || 'Нове запитання', add: 'Додати запитання', blank: { q: 'Нове запитання', a: '' }, fields: [
+      { t: 'text', k: 'q', label: 'Запитання', max: 90 },
+      { t: 'textarea', k: 'a', label: 'Відповідь', max: 600, cls: 'tall' },
+    ] }] },
+  ] },
+];
+// Адреси, які вже зайняті іншими сторінками сайту (такий самий список є в lib/store.js)
+const RESERVED_SLUGS = ['about', 'blog', 'admin', 'api', 'privacy', 'oferta', 'hodyna-u-krisli', 'uploads', 'img', 'css', 'fonts', 'svc', 'sitemap', 'robots', 'index', 'favicon'];
+S.svc = Number(localStorage.getItem('zb-svc')) || 0;
+const svcList = () => (S.content && S.content.servicePages) || [];
+const svcIdx = () => Math.min(Math.max(0, S.svc || 0), Math.max(0, svcList().length - 1));
+function pickSvc(i) { S.svc = i; localStorage.setItem('zb-svc', String(i)); }
+function freeSlug(want, skip) {
+  const taken = new Set([...RESERVED_SLUGS, ...svcList().filter((x) => x !== skip).map((x) => x.slug)]);
+  const base = slugify(want) || 'posluga';
+  let s = base, n = 2;
+  while (taken.has(s)) s = `${base}-${n++}`;
+  return s;
+}
+function svcSections() {
+  const list = svcList(), i = svcIdx(), sp = list[i];
+  const out = [{ h: 'Сторінки послуг' }, { id: 'svcList', title: 'Усі послуги', desc: 'Список сторінок послуг', path: sp ? '/' + sp.slug : '/', anchor: 'top', keys: ['servicePages'], custom: renderSvcList }];
+  if (!sp) return out;
+  const base = `servicePages.${i}`, path = '/' + sp.slug;
+  out.push({ h: `Послуга «${plain(sp.name)}»` });
+  out.push({ id: 'svcShow', title: 'Назва, показ і пошук', path, anchor: 'top', pick: true, keys: [base + '.name', base + '.slug', base + '.enabled', base + '.seoTitle', base + '.seoDescription'], custom: renderSvcShow });
+  for (const blk of SERVICE_BLOCKS) out.push({ id: blk.id, title: blk.title, desc: blk.desc, path, anchor: blk.anchor, pick: true, keys: [`${base}.${blk.key}`], groups: blk.groups(`${base}.${blk.key}`) });
+  return out;
+}
+// Блоки, спільні з головною, теж є в розділі «Про нас». Тексти спільні, а перемикач ховає блок лише на цій сторінці
+function sharedAboutSection(fromId, id, key, desc) {
+  const src = BASE_SECTIONS.find((x) => x.id === fromId);
+  return { id, title: src.title, desc, path: '/about', anchor: src.anchor, keys: [...src.keys, `aboutPage.${key}`], groups: [{ fields: [blockToggle(`aboutPage.${key}`)] }, ...src.groups] };
+}
+function buildSections() {
+  const out = [];
+  for (const s of BASE_SECTIONS) {
+    if (s.svc) { out.push(...svcSections()); continue; }
+    out.push(s);
+    if (s.id === 'aboutFacts') out.push(
+      sharedAboutSection('services', 'aboutServices', 'services', 'Той самий блок, що й на головній. Назви і ціни послуг спільні для обох сторінок, а перемикач нижче ховає блок лише на сторінці «Про нас»'),
+      sharedAboutSection('team', 'aboutTeam', 'team', 'Той самий блок, що й на головній. Барбери спільні для обох сторінок, а перемикач нижче ховає блок лише на сторінці «Про нас»'));
+  }
+  SECTIONS = out;
+  SEC = Object.fromEntries(out.filter((s) => s.id).map((s) => [s.id, s]));
+}
+buildSections();
+const changedTitles = () => [...new Set(SECTIONS.filter((s) => s.keys && changedKeys(s.keys)).map((s) => s.title))];
+// Перемикач послуги над розділом. Блоки ті самі, змінюється лише послуга
+function svcPicker() {
+  const list = svcList();
+  if (list.length < 2) return '';
+  return `<div class="f svc-pick"><label for="svcPick">Послуга</label><select class="in" id="svcPick">${list.map((sp, i) => `<option value="${i}"${i === svcIdx() ? ' selected' : ''}>${esc(plain(sp.name))}</option>`).join('')}</select></div>`;
+}
+function bindSvcPicker(box) {
+  const sel = $('#svcPick', box);
+  if (sel) sel.onchange = () => { pickSvc(Number(sel.value)); renderSide(); renderSection(); syncPreviewTarget(); };
+}
+function splitTitle(name) {
+  const w = String(name).trim().split(/\s+/);
+  if (w.length < 2) return name;
+  let k = 1; while (k < w.length - 1 && w.slice(0, k).join(' ').length < name.length / 2) k++;
+  return `${w.slice(0, k).join(' ')}\n*${w.slice(k).join(' ')}*`;
+}
+function renderSvcList(box) {
+  const list = svcList(), cur = svcIdx();
+  box.insertAdjacentHTML('beforeend', `<div class="ed-h"><h2>Усі послуги</h2><button class="btn btn-red" id="newSvc">+ Нова послуга</button></div><p class="ed-desc">У кожної послуги своя сторінка з однаковими блоками. Натисніть на послугу, щоб редагувати її блоки. Нова послуга створюється копією вибраної, тож усі блоки вже на місці, лишається поміняти тексти і фото. Поки показ вимкнено, сторінка відкривається лише за прямим посиланням і прихована від Google</p>`);
+  const el = document.createElement('div');
+  el.className = 'posts svc-cards';
+  list.forEach((sp, i) => {
+    const pub = (S.published.content.servicePages || []).find((x) => x.id === sp.id);
+    const state = !pub ? '<span class="pill red">Нова, не опублікована</span>' : sp.enabled ? '<span class="pill pub">Показується</span>' : '<span class="pill drf">Прихована</span>';
+    const r = document.createElement('div');
+    r.className = 'pcard' + (i === cur ? ' on' : '');
+    r.innerHTML = `<span class="pic" style="${sp.hero && sp.hero.image ? `background-image:url('${esc(sp.hero.image)}')` : ''}"></span><div><h4>${esc(plain(sp.name))}</h4><small>${state}<span>/${esc(sp.slug)}</span></small></div>
+      <div class="ord"><button type="button" class="icon-btn" data-a="up" title="Вище" ${i ? '' : 'disabled'}>${ICON.up}</button><button type="button" class="icon-btn" data-a="down" title="Нижче" ${i < list.length - 1 ? '' : 'disabled'}>${ICON.down}</button><button type="button" class="icon-btn danger" data-a="del" title="Видалити">${ICON.del}</button></div>`;
+    r.onclick = async (e) => {
+      const a = e.target.closest('[data-a]')?.dataset.a;
+      if (!a) { pickSvc(i); return go('svcShow'); }
+      if (a === 'del') {
+        if (list.length < 2) return toast('Має лишитися хоча б одна послуга', true);
+        if (!(await sure(`Видалити сторінку «${plain(sp.name)}»? Після публікації вона зникне з сайту`))) return;
+        list.splice(i, 1); if (cur >= i) pickSvc(Math.max(0, cur - 1));
+      } else {
+        const j = a === 'up' ? i - 1 : i + 1;
+        [list[i], list[j]] = [list[j], list[i]];
+        if (cur === i) pickSvc(j); else if (cur === j) pickSvc(i);
+      }
+      changed({ now: true }); renderSide(); renderSection();
+    };
+    el.append(r);
+  });
+  box.append(el);
+  $('#newSvc', box).onclick = async () => {
+    const v = await askFields('Нова послуга', [{ label: 'Назва послуги', placeholder: 'Стрижка бороди + вусів' }], 'Створити');
+    const name = v && v[0];
+    if (!name) return;
+    const sp = clone(list[cur] || list[0]);
+    let id = slugify(name) || 'posluga'; while (list.some((x) => x.id === id)) id += '-' + Math.random().toString(36).slice(2, 5);
+    Object.assign(sp, { id, name, slug: freeSlug(name), enabled: false, seoTitle: '', seoDescription: '' });
+    sp.hero.title = splitTitle(name);
+    list.push(sp); pickSvc(list.length - 1);
+    changed({ now: true });
+    go('svcShow');
+    toast('Послугу створено. Вона прихована, поки ви не ввімкнете показ');
+  };
+}
+function renderSvcShow(box) {
+  const i = svcIdx(), sp = svcList()[i], base = `servicePages.${i}`;
+  box.insertAdjacentHTML('beforeend', `<div class="ed-h"><h2>Назва, показ і пошук</h2></div><p class="ed-desc">Назва стоїть у навігації над заголовком і в пошуку Google. Адреса це посилання на сторінку, наприклад angrybeards.com.ua/${esc(sp.slug)}</p>${svcPicker()}`);
+  bindSvcPicker(box);
+  box.append(renderGroup({ fields: [
+    { t: 'text', k: base + '.name', label: 'Назва послуги', max: 40 },
+    { t: 'toggle', k: base + '.enabled', label: 'Показувати сторінку на сайті', hint: 'Увімкнено, сторінка з\'являється в карті сайту для Google. Вимкнено, сторінка прихована і відкривається лише за прямим посиланням' },
+  ] }, S.content));
+  // Адреса сторінки. Латиниця, цифри і дефіс. Зайнята адреса отримує номер
+  const g = document.createElement('div');
+  g.className = 'group';
+  g.innerHTML = `<div class="f"><label for="svcSlug">Адреса сторінки</label><div class="row2" style="align-items:center"><input class="in" id="svcSlug" value="${esc(sp.slug)}" spellcheck="false"><button type="button" class="btn btn-sm btn-line" id="svcSlugAuto">Скласти з назви</button></div><div class="hint">Після зміни адреси старе посилання перестане працювати. Якщо сторінку вже показано на сайті, краще адресу не міняти</div></div>`;
+  const inp = $('#svcSlug', g);
+  const apply = (want) => { const s2 = freeSlug(want, sp); inp.value = s2; if (s2 === sp.slug) return; sp.slug = s2; S.previewPath = '/' + s2; changed({ now: true }); renderSide(); };
+  inp.onchange = () => apply(inp.value);
+  $('#svcSlugAuto', g).onclick = () => apply(sp.name);
+  box.append(g);
+  box.append(renderGroup({ group: 'Пошук Google', fields: [
+    { t: 'text', k: base + '.seoTitle', label: 'Заголовок для Google', max: 70, ph: `${plain(sp.name)} у Львові | Барбершоп Злі Бороди` },
+    { t: 'textarea', k: base + '.seoDescription', label: 'Опис для Google', max: 170, lines: 2, cls: 'short', hint: 'Порожнє поле візьме підзаголовок першого екрана' },
+  ] }, S.content));
+}
 
 /* ---------------- Вхід ---------------- */
 let authCfg = null;
@@ -405,6 +536,7 @@ async function start(user) {
   S.published = d.published;
   S.content = clone(d.draft ? d.draft.content : d.published.content);
   S.draftAt = d.draft ? d.draft.at : null;
+  buildSections();
   const h = location.hash.slice(1).split('/');
   if (SEC[h[0]]) { S.section = h[0]; if (h[0] === 'posts' && h[1]) S.postId = h[1]; }
   bindChrome();
@@ -417,7 +549,7 @@ async function start(user) {
 }
 // Нагадування при вході. Зміни, яких ще немає на сайті, і що з ними зробити
 function remindDraft() {
-  const secs = SECTIONS.filter((s) => s.keys && changedKeys(s.keys)).map((s) => s.title);
+  const secs = changedTitles();
   const { el, close } = modal(`<h3>Є неопубліковані зміни</h3><p>Ви змінили сайт ${esc(fmtDate(S.draftAt, true))}, але не натиснули «Опублікувати». Цих змін ще немає на сайті${secs.length ? `:<br><b>${secs.map(esc).join(', ')}</b>` : ''}</p>
     <div class="dlg-act"><button class="btn btn-line" data-drop>Скасувати зміни</button><button class="btn btn-line" data-x>Переглянути</button><button class="btn btn-red" data-ok>Опублікувати</button></div>`);
   $('[data-x]', el).onclick = close;
@@ -453,7 +585,8 @@ function bindChrome() {
 }
 function updateLinkList() {
   const posts = (S.content.posts || []).map((p) => [`/blog/${p.slug}`, 'Стаття ' + plain(p.title)]);
-  $('#siteLinks').innerHTML = [...SITE_LINKS, ...posts].map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
+  const svcs = svcList().map((sp) => ['/' + sp.slug, 'Послуга «' + plain(sp.name) + '»']);
+  $('#siteLinks').innerHTML = [...SITE_LINKS, ...svcs, ...posts].map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
 }
 
 /* ---------------- Бокове меню ---------------- */
@@ -461,6 +594,7 @@ function changedKeys(keys) {
   return keys.some((k) => JSON.stringify(get(S.content, k)) !== JSON.stringify(get(S.published.content, k)));
 }
 function renderSide() {
+  buildSections();
   let html = '', opts = '';
   for (const s of SECTIONS) {
     if (s.h) { html += (html ? '</nav>' : '') + `<h6>${esc(s.h)}</h6><nav>`; opts += (opts ? '</optgroup>' : '') + `<optgroup label="${esc(s.h)}">`; continue; }
@@ -548,7 +682,7 @@ async function doPublish() {
   b.disabled = true; b.textContent = 'Публікую';
   try {
     clearTimeout(saveTimer); saveTimer = null;
-    const r = await api('/api/content', { method: 'POST', body: JSON.stringify({ content: S.content, note: SECTIONS.filter((s) => s.keys && changedKeys(s.keys)).map((s) => s.title).join(', ').slice(0, 200) }) });
+    const r = await api('/api/content', { method: 'POST', body: JSON.stringify({ content: S.content, note: changedTitles().join(', ').slice(0, 200) }) });
     S.published = r.published; S.content = clone(r.published.content); S.draftAt = null;
     toast('Опубліковано. Зміни вже на сайті');
     renderSide(); renderSection(); refreshPreview();
@@ -578,7 +712,8 @@ function renderSection() {
   box.append(...top.childNodes);
   bindSideSel();
   if (s.custom) { s.custom(box); updateStatus(); return; }
-  box.insertAdjacentHTML('beforeend', `<div class="ed-h"><h2>${esc(s.title)}</h2></div><p class="ed-desc">${esc(s.desc || '')}</p>`);
+  box.insertAdjacentHTML('beforeend', `<div class="ed-h"><h2>${esc(s.title)}</h2></div><p class="ed-desc">${esc(s.desc || '')}</p>${s.pick ? svcPicker() : ''}`);
+  if (s.pick) bindSvcPicker(box);
   for (const g of s.groups) box.append(renderGroup(g, S.content));
   updateStatus();
 }

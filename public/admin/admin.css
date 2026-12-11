@@ -387,3 +387,7 @@ a.perm-url:hover{text-decoration:underline}
 .toast.undo{pointer-events:auto;display:flex;align-items:center;gap:14px;border-radius:0;padding:10px 12px 10px 18px}
 .toast.undo button{background:none;border:0;color:var(--red);font:inherit;font-weight:700;cursor:pointer;padding:4px 6px}
 .toast.undo button:hover{text-decoration:underline}
+/* Сторінки послуг. Вибрана послуга в списку і перемикач послуги над розділом */
+.pcard.on{box-shadow:inset 3px 0 0 var(--red)}
+.svc-cards .ord{grid-auto-flow:column}
+.svc-pick{margin:4px 0 18px}
