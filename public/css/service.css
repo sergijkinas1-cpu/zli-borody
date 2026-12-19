@@ -170,10 +170,13 @@
 @media (max-width:860px){
   /* «Про послугу» на мобілці ліворуч, червоний підзаголовок */
   .sv-in{align-items:flex-start;text-align:left}
-  .sv-k{background:none;padding:0;color:var(--red);font-size:15px;margin-bottom:16px}
-  .sv-sub{margin-top:22px;font-size:15px;padding-top:22px;border-top:1px solid #2c2c2c;width:100%}
+  .sv-k{margin-bottom:18px}
+  .sv-sub{margin-top:18px;font-size:15px;width:100%}
   /* Етапи. Фото помітніше, м'який перехід зверху, лінійка ближче до опису */
   .s1-ph{height:62%}
   .s1-shade{background:linear-gradient(0deg,var(--bg) 34%,rgba(20,20,20,.6) 46%,rgba(20,20,20,0) 60%),linear-gradient(180deg,var(--bg),rgba(20,20,20,.7) 9%,rgba(20,20,20,0) 30%)}
   .s1-tl{margin-top:4px}
 }
+/* Плавні краї фото етапів. Зверху на десктопі, зверху й знизу на мобілці */
+.s1-ph{-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%);mask-image:linear-gradient(180deg,transparent,#000 14%)}
+@media (max-width:860px){.s1-ph{-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 62%,transparent 98%)}}
