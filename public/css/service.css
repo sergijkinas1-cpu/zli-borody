@@ -162,3 +162,18 @@
 /* Мобільні етапи. Опис однакової ширини на всіх етапах */
 /* і однакова висота блоку, тому цифра хвилин стоїть на одному рівні на всіх сторінках */
 @media (max-width:860px){.s1-p{width:85vw;max-width:100%;text-wrap:wrap}.s1-sts{min-height:212px;align-content:start}}
+/* «Про послугу». Фіксована ширина тексту на десктопі і опис під ним */
+.sv-fill{width:min(900px,100%)}
+.sv-sub{margin:32px 0 0;width:min(720px,100%);color:#a8a8a8;font-size:18px;line-height:1.55;text-wrap:pretty}
+/* Лінійка етапів на десктопі вище на 15px */
+@media (min-width:861px){.s1-in{padding-bottom:55px}}
+@media (max-width:860px){
+  /* «Про послугу» на мобілці ліворуч, червоний підзаголовок */
+  .sv-in{align-items:flex-start;text-align:left}
+  .sv-k{background:none;padding:0;color:var(--red);font-size:15px;margin-bottom:16px}
+  .sv-sub{margin-top:22px;font-size:15px;padding-top:22px;border-top:1px solid #2c2c2c;width:100%}
+  /* Етапи. Фото помітніше, м'який перехід зверху, лінійка ближче до опису */
+  .s1-ph{height:62%}
+  .s1-shade{background:linear-gradient(0deg,var(--bg) 34%,rgba(20,20,20,.6) 46%,rgba(20,20,20,0) 60%),linear-gradient(180deg,var(--bg),rgba(20,20,20,.7) 9%,rgba(20,20,20,0) 30%)}
+  .s1-tl{margin-top:4px}
+}
