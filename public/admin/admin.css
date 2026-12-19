@@ -82,6 +82,9 @@ img{display:block;max-width:100%}
 .side h6{margin:18px 22px 8px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .side h6:first-child{margin-top:4px}
 .side nav{display:grid}
+.side-svc{padding:2px 22px 10px}
+.side-svc .in{height:42px;padding:0 12px;font-size:14px}
+.svc-pick.m{display:none}
 .side a{display:flex;align-items:center;gap:10px;padding:7px 22px;font-size:14px;color:#ececec;position:relative}
 .side a span{background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;padding-bottom:2px;transition:background-size .35s var(--ease),color .2s}
 .side a:hover span{background-size:100% 1px;color:#dcdcdc}
@@ -266,6 +269,7 @@ textarea.in.short{min-height:64px}
   .app{grid-template-columns:minmax(0,1fr)}
   .side{display:none}
   .side-sel{display:block;margin-bottom:18px}
+  .svc-pick.m{display:block}
   .top{gap:10px;padding:0 12px}
   .logo{font-size:18px}
   .status{display:none}

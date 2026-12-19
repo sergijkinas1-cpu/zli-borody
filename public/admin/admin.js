@@ -212,7 +212,7 @@ const BASE_SECTIONS = [
     btnFields('footer'),
   ] },
   { h: 'Сторінка «Про нас»' },
-  { id: 'aboutShow', title: 'Показ і пошук', desc: 'Сторінка angrybeards.com.ua/about. Поки показ вимкнено, вона відкривається лише за прямим посиланням і прихована від Google', path: '/about', anchor: 'top', keys: ['aboutPage.enabled', 'aboutPage.seoTitle', 'aboutPage.seoDescription'], groups: [
+  { id: 'aboutShow', pro: true, title: 'Показ і пошук', desc: 'Сторінка angrybeards.com.ua/about. Поки показ вимкнено, вона відкривається лише за прямим посиланням і прихована від Google', path: '/about', anchor: 'top', keys: ['aboutPage.enabled', 'aboutPage.seoTitle', 'aboutPage.seoDescription'], groups: [
     { fields: [
       { t: 'toggle', k: 'aboutPage.enabled', label: 'Показувати сторінку на сайті', hint: 'Увімкнено, пункт меню «Про нас» веде на цю сторінку, і вона з\'являється в карті сайту для Google. Вимкнено, сторінка прихована, а «Про нас» веде до блоку на головній' },
       { t: 'text', k: 'aboutPage.seoTitle', label: 'Заголовок для Google', max: 70 },
@@ -367,6 +367,9 @@ const SERVICE_BLOCKS = [
 // Адреси, які вже зайняті іншими сторінками сайту (такий самий список є в lib/store.js)
 const RESERVED_SLUGS = ['about', 'blog', 'admin', 'api', 'privacy', 'oferta', 'hodyna-u-krisli', 'uploads', 'img', 'css', 'fonts', 'svc', 'sitemap', 'robots', 'index', 'favicon'];
 S.svc = Number(localStorage.getItem('zb-svc')) || 0;
+// Розширений режим для власника сайту. Вмикається адресою /admin/?pro=1, вимикається /admin/?pro=0
+// У ньому видно показ сторінок, адреси, пошук Google і список послуг. Клієнт бачить лише тексти і фото
+const PRO = (() => { try { const q = new URLSearchParams(location.search).get('pro'); if (q === '1') localStorage.setItem('zb-pro', '1'); if (q === '0') localStorage.removeItem('zb-pro'); return localStorage.getItem('zb-pro') === '1'; } catch { return false; } })();
 const svcList = () => (S.content && S.content.servicePages) || [];
 const svcIdx = () => Math.min(Math.max(0, S.svc || 0), Math.max(0, svcList().length - 1));
 function pickSvc(i) { S.svc = i; localStorage.setItem('zb-svc', String(i)); }
@@ -379,6 +382,14 @@ function freeSlug(want, skip) {
 }
 function svcSections() {
   const list = svcList(), i = svcIdx(), sp = list[i];
+  if (!PRO) {
+    const out = [{ h: 'Сторінки послуг' }];
+    if (!sp) return out;
+    const base = `servicePages.${i}`, path = '/' + sp.slug;
+    out.push({ svcPick: true });
+    for (const blk of SERVICE_BLOCKS) out.push({ id: blk.id, title: blk.title, desc: blk.desc, path, anchor: blk.anchor, pick: 'm', keys: [`${base}.${blk.key}`], groups: blk.groups(`${base}.${blk.key}`) });
+    return out;
+  }
   const out = [{ h: 'Сторінки послуг' }, { id: 'svcList', title: 'Усі послуги', desc: 'Список сторінок послуг', path: sp ? '/' + sp.slug : '/', anchor: 'top', keys: ['servicePages'], custom: renderSvcList }];
   if (!sp) return out;
   const base = `servicePages.${i}`, path = '/' + sp.slug;
@@ -396,6 +407,7 @@ function buildSections() {
   const out = [];
   for (const s of BASE_SECTIONS) {
     if (s.svc) { out.push(...svcSections()); continue; }
+    if (s.pro && !PRO) continue;
     out.push(s);
     if (s.id === 'aboutFacts') out.push(
       sharedAboutSection('services', 'aboutServices', 'services', 'Той самий блок, що й на головній. Назви і ціни послуг спільні для обох сторінок, а перемикач нижче ховає блок лише на сторінці «Про нас»'),
@@ -409,10 +421,10 @@ function buildSections() {
 buildSections();
 const changedTitles = () => [...new Set(SECTIONS.filter((s) => s.keys && changedKeys(s.keys)).map((s) => s.title))];
 // Перемикач послуги над розділом. Блоки ті самі, змінюється лише послуга
-function svcPicker() {
+function svcPicker(m) {
   const list = svcList();
   if (list.length < 2) return '';
-  return `<div class="f svc-pick"><label for="svcPick">Послуга</label><select class="in" id="svcPick">${list.map((sp, i) => `<option value="${i}"${i === svcIdx() ? ' selected' : ''}>${esc(plain(sp.name))}</option>`).join('')}</select></div>`;
+  return `<div class="f svc-pick${m === 'm' ? ' m' : ''}"><label for="svcPick">Послуга</label><select class="in" id="svcPick">${list.map((sp, i) => `<option value="${i}"${i === svcIdx() ? ' selected' : ''}>${esc(plain(sp.name))}</option>`).join('')}</select></div>`;
 }
 function bindSvcPicker(box) {
   const sel = $('#svcPick', box);
@@ -612,12 +624,14 @@ function renderSide() {
   let html = '', opts = '';
   for (const s of SECTIONS) {
     if (s.h) { html += (html ? '</nav>' : '') + `<h6>${esc(s.h)}</h6><nav>`; opts += (opts ? '</optgroup>' : '') + `<optgroup label="${esc(s.h)}">`; continue; }
+    if (s.svcPick) { const list = svcList(); html += `<div class="side-svc"><select class="in" id="sideSvc" aria-label="Послуга">${list.map((sp, i) => `<option value="${i}"${i === svcIdx() ? ' selected' : ''}>${esc(plain(sp.name))}</option>`).join('')}</select></div>`; continue; }
     const dirty = s.keys && changedKeys(s.keys);
     html += `<a href="#${s.id}" class="${s.id === S.section ? 'on' : ''}" data-sec="${s.id}"><span>${esc(s.title)}</span>${dirty ? '<b title="Є неопубліковані зміни"></b>' : ''}</a>`;
     opts += `<option value="${s.id}"${s.id === S.section ? ' selected' : ''}>${esc(s.title)}${dirty ? ' •' : ''}</option>`;
   }
   $('#side').innerHTML = html + '</nav>';
   $$('#side a').forEach((a) => (a.onclick = (e) => { e.preventDefault(); go(a.dataset.sec); }));
+  const ss = $('#sideSvc'); if (ss) ss.onchange = () => { pickSvc(Number(ss.value)); const onSvc = SERVICE_BLOCKS.some((x) => x.id === S.section); go(onSvc ? S.section : SERVICE_BLOCKS[0].id); };
   S.sideSel = `<select class="in side-sel" id="sideSel">${opts}</optgroup></select>`;
   const sel = $('#sideSel'); if (sel) sel.outerHTML = S.sideSel, bindSideSel();
 }
@@ -726,7 +740,7 @@ function renderSection() {
   box.append(...top.childNodes);
   bindSideSel();
   if (s.custom) { s.custom(box); updateStatus(); return; }
-  box.insertAdjacentHTML('beforeend', `<div class="ed-h"><h2>${esc(s.title)}</h2></div><p class="ed-desc">${esc(s.desc || '')}</p>${s.pick ? svcPicker() : ''}`);
+  box.insertAdjacentHTML('beforeend', `<div class="ed-h"><h2>${esc(s.title)}</h2></div><p class="ed-desc">${esc(s.desc || '')}</p>${s.pick ? svcPicker(s.pick) : ''}`);
   if (s.pick) bindSvcPicker(box);
   for (const g of s.groups) box.append(renderGroup(g, S.content));
   updateStatus();
