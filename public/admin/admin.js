@@ -317,6 +317,15 @@ const SERVICE_BLOCKS = [
       { row: [{ t: 'text', k: b + '.timeLabel', label: 'Підпис', max: 20 }, { t: 'text', k: b + '.time', label: 'Тривалість', max: 16 }] },
     ] },
   ] },
+  { id: 'svcAbout', key: 'about', title: 'Про послугу', desc: 'Короткий опис послуги по центру. Текст заливається по словах при скролі, слова в зірочках стають червоними', anchor: 'about-service', groups: (b) => [
+    { fields: [
+      blockToggle(b),
+      { t: 'text', k: b + '.label', label: 'Червона мітка над текстом', max: 24, hint: 'Порожнє поле ховає мітку' },
+      { t: 'heading', k: b + '.text', label: 'Текст', max: 260, lines: 4, line: 60, hint: HEAD_HINT },
+      { t: 'text', k: b + '.style', label: 'Вигляд блоку', max: 1, hint: 'a — чистий фон, b — фото на фоні під темною заливкою, c — велике контурне слово позаду' },
+      { t: 'image', k: b + '.image', label: 'Фото на фоні для вигляду b', maxPx: 2560 },
+    ] },
+  ] },
   { id: 'svcTimeline', key: 'timeline', title: 'Година у кріслі', desc: 'Етапи візиту з фото, лічильник хвилин і лінійка часу. Блок чоловічої стрижки також відкривається окремо за посиланням angrybeards.com.ua/hodyna-u-krisli', anchor: 'steps', groups: (b) => [
     { fields: [
       blockToggle(b),
@@ -325,10 +334,10 @@ const SERVICE_BLOCKS = [
       { t: 'text', k: b + '.seoTitle', label: 'Заголовок вкладки окремої сторінки', max: 70 },
     ] },
     { fields: [{ t: 'list', k: b + '.stages', label: 'Етапи', max: 8, pic: 'image', title: (it) => it.name || 'Новий етап', add: 'Додати етап', blank: { from: '', to: '', chip: '', name: 'Новий етап', text: '', image: '', alt: '' }, fields: [
-      { t: 'text', k: 'name', label: 'Назва етапу', max: 14 },
+      { t: 'text', k: 'name', label: 'Назва етапу', max: 44 },
       { row: [{ t: 'text', k: 'from', label: 'Початок, хв', max: 3 }, { t: 'text', k: 'to', label: 'Кінець, хв', max: 3 }] },
       { t: 'text', k: 'chip', label: 'Червона мітка', max: 16, hint: 'Порожнє поле покаже час етапу, наприклад 15–45 хв' },
-      { t: 'heading', k: 'text', label: 'Опис', max: 140, lines: 3, line: 50, hint: HEAD_HINT },
+      { t: 'heading', k: 'text', label: 'Опис', max: 220, lines: 4, line: 50, hint: HEAD_HINT },
       { t: 'image', k: 'image', label: 'Фото етапу', maxPx: 1920 },
       { t: 'text', k: 'alt', label: 'Опис фото для Google', max: 90 },
     ] }] },
