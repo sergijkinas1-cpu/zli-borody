@@ -105,7 +105,8 @@ const btnFields = (base) => ({ group: 'Кнопка запису', hint: 'Пор
 const vis = (v) => String(v ?? '').replace(/\[[кКтТ]\]/g, '').replace(/[*~\n]/g, '');
 // Перемикач показу блоку. Однаковий для всіх блоків сторінок «Про нас» і послуг
 const blockToggle = (base) => ({ t: 'toggle', k: base + '.enabled', label: 'Показувати блок на сторінці', hint: 'Вимкнений блок ховається з сайту, але всі тексти і фото в ньому зберігаються' });
-const HEAD_HINT = 'Enter — новий рядок. [к] — перенос лише на комп\'ютері, [т] — лише на телефоні. Виділіть слово і натисніть «Червоним», щоб зробити його червоним';
+const BR_HINT = 'Enter — новий рядок. [к] — перенос лише на комп\'ютері, [т] — лише на телефоні. Слова можна вільно переносити між рядками';
+const HEAD_HINT = 'Enter — новий рядок. [к] — перенос лише на комп\'ютері, [т] — лише на телефоні. Слова можна вільно переносити між рядками. Виділіть слово і натисніть «Червоним», щоб зробити його червоним';
 
 const BASE_SECTIONS = [
   { h: 'Загальне' },
@@ -257,7 +258,7 @@ const BASE_SECTIONS = [
       { t: 'toggle', k: 'aboutPage.adv.mobileList', label: 'На телефоні показувати списком', hint: 'Вимкнено, на телефоні переваги йдуть картками з фото, які гортаються стрілками. Увімкнено, повертається попередній вигляд списком' },
     ] },
     { fields: [{ t: 'list', k: 'aboutPage.adv.items', label: 'Переваги', max: 8, title: (it) => it.title || 'Нова перевага', add: 'Додати перевагу', blank: { title: 'Нова перевага', text: '', photo: '' }, fields: [
-      { t: 'text', k: 'title', label: 'Назва', max: 26, hint: 'Коротко, щоб на сайті вміщалося в один рядок' },
+      { t: 'textarea', k: 'title', label: 'Назва', max: 26, cls: 'short' },
       { t: 'textarea', k: 'text', label: 'Опис', max: 160, lines: 2, cls: 'short' },
       { t: 'image', k: 'photo', label: 'Фото для цього рядка', ratio: '347/375', px: [347, 375], hint: 'Показується за курсором на комп\'ютері і в картці на телефоні. Порожнє поле бере спільне фото' },
     ] }] },
@@ -269,7 +270,7 @@ const BASE_SECTIONS = [
       { t: 'textarea', k: 'aboutPage.faq.text', label: 'Опис', max: 200, lines: 2, cls: 'short' },
     ] },
     { fields: [{ t: 'list', k: 'aboutPage.faq.items', label: 'Запитання', max: 20, title: (it) => it.q || 'Нове запитання', add: 'Додати запитання', blank: { q: 'Нове запитання', a: '' }, fields: [
-      { t: 'text', k: 'q', label: 'Запитання', max: 90 },
+      { t: 'textarea', k: 'q', label: 'Запитання', max: 90, cls: 'short' },
       { t: 'textarea', k: 'a', label: 'Відповідь', max: 600, cls: 'tall' },
     ] }] },
   ] },
@@ -323,7 +324,7 @@ const SERVICE_BLOCKS = [
       blockToggle(b),
       { t: 'text', k: b + '.label', label: 'Червона мітка над текстом', max: 24, hint: 'Порожнє поле ховає мітку' },
       { t: 'heading', k: b + '.text', label: 'Текст', max: 260, lines: 4, line: 60, hint: HEAD_HINT },
-      { t: 'heading', k: b + '.sub', label: 'Опис під текстом', max: 400, lines: 4, cls: 'tall', hint: 'Дрібніший текст під основним, порожнє поле ховає його. ' + HEAD_HINT },
+      { t: 'heading', k: b + '.sub', label: 'Опис під текстом', max: 400, lines: 4, cls: 'tall', hint: 'Дрібніший текст під основним, порожнє поле ховає його' },
       { t: 'text', k: b + '.style', label: 'Вигляд блоку', max: 1, hint: 'a — чистий фон, b — фото на фоні під темною заливкою, c — велике контурне слово позаду, d — текст праворуч і ціна з тривалістю ліворуч, e — текст із фактами і фото праворуч' },
       { t: 'image', k: b + '.image', label: 'Фото на фоні для вигляду b', maxPx: 2560 },
     ] },
@@ -358,7 +359,7 @@ const SERVICE_BLOCKS = [
       { t: 'textarea', k: b + '.text', label: 'Опис', max: 200, lines: 2, cls: 'short' },
     ] },
     { fields: [{ t: 'list', k: b + '.items', label: 'Запитання', max: 20, title: (it) => it.q || 'Нове запитання', add: 'Додати запитання', blank: { q: 'Нове запитання', a: '' }, fields: [
-      { t: 'text', k: 'q', label: 'Запитання', max: 90 },
+      { t: 'textarea', k: 'q', label: 'Запитання', max: 90, cls: 'short' },
       { t: 'textarea', k: 'a', label: 'Відповідь', max: 600, cls: 'tall' },
     ] }] },
   ] },
@@ -754,10 +755,13 @@ function renderField(f, root) {
   w.className = 'f';
   const id = 'f' + ++uid;
   const val = f.k ? get(root, f.k) : '';
-  const hint = f.hint ? `<div class="hint">${esc(f.hint)}</div>` : '';
+  // Підказка про переноси для кожного тексту, що показується на сайті. Описи для Google її не мають
+  const brHint = (f.t === 'heading' || f.t === 'textarea') && !/seo|Google/i.test(f.k + ' ' + f.label) && !String(f.hint || '').includes('[к]') ? (f.t === 'heading' && !f.noColor ? HEAD_HINT : BR_HINT) : '';
+  const hintText = [f.hint, brHint].filter(Boolean).join('. ');
+  const hint = hintText ? `<div class="hint">${esc(hintText)}</div>` : '';
   const ph = typeof f.ph === 'function' ? f.ph() : f.ph || '';
   const lim = f.max && f.t !== 'number';
-  const cnt = (v) => `${vis(v).length}/${f.max}` + (f.lines > 1 ? ` · рядків ${String(v ?? '').split('\n').length}/${f.lines}` : '');
+  const cnt = (v) => `${vis(v).length}/${f.max}` + ((f.t === 'heading' || f.t === 'textarea') ? ` · рядків ${String(v ?? '').split('\n').length}` : '');
   const count = lim ? `<span class="count" data-count>${cnt(val)}</span>` : '';
   const upd = (v) => { set(root, f.k, v); if (lim) { const c = $('[data-count]', w); c.textContent = cnt(v); c.classList.toggle('over', vis(v).length > f.max); } if (f.onInput) f.onInput(v); changed(); };
   // Жорстке обмеження. Довший текст або зайвий рядок не приймаються, щоб не зламати композицію
@@ -765,18 +769,15 @@ function renderField(f, root) {
     if (f.soft) return true;
     const n = vis(v).length, ln = String(v).split('\n').length;
     const okLen = !lim || n <= f.max || n <= vis(prev).length;
-    const okLines = !f.lines || ln <= f.lines || ln <= String(prev).split('\n').length;
-    const longest = (x) => Math.max(...String(x).split('\n').map((l) => vis(l).length));
-    const okLine = !f.line || longest(v) <= f.line || longest(v) <= longest(prev);
-    return okLen && okLines && okLine;
+    // Рядки не обмежуються. Слова можна вільно переносити між рядками, рахується лише кількість символів
+    return okLen;
   };
   const guard = (el) => {
     let last = el.value;
     el.addEventListener('beforeinput', () => { last = el.value; });
     el.addEventListener('input', (e) => {
       if (fits(el.value, last)) { last = el.value; return; }
-      const tooMany = f.lines && String(el.value).split('\n').length > f.lines;
-      const tooLong = f.line && String(el.value).split('\n').some((l) => vis(l).length > f.line);
+      const tooMany = false, tooLong = false;
       const pos = Math.max(0, el.selectionStart - (el.value.length - last.length));
       el.value = last; try { el.setSelectionRange(pos, pos); } catch {}
       e.stopImmediatePropagation();
@@ -799,7 +800,7 @@ function renderField(f, root) {
       const tools = f.t === 'heading' && !f.noColor ? `<div class="mini-tools"><button type="button" class="chip red" data-wrap="*">Червоним</button>${f.dim ? '<button type="button" class="chip dim" data-wrap="~">Сірим</button>' : ''}<button type="button" class="chip" data-clear>Прибрати колір</button></div>` : '';
       w.innerHTML = `<label for="${id}">${esc(f.label)}${count}</label><textarea class="in ${f.cls || (f.t === 'heading' ? 'short' : '')}" id="${id}" placeholder="${esc(ph)}" rows="${f.t === 'heading' ? 2 : 3}">${esc(val)}</textarea>${tools}${hint}`;
       const ta = $('textarea', w);
-      if (lim || f.lines || f.line) guard(ta);
+      if (lim) guard(ta);
       const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 2, f.t === 'heading' ? 64 : 84) + 'px'; };
       ta.addEventListener('input', () => { fit(); upd(ta.value); });
       requestAnimationFrame(fit);
