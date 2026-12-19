@@ -159,3 +159,6 @@
   .sv-e .sv-pic{aspect-ratio:4/3}
 }
 @media (max-width:560px){.sv-d .sv-fill,.sv-e .sv-fill{font-size:26px}}
+/* Мобільні етапи. Опис однакової ширини на всіх етапах */
+/* і однакова висота блоку, тому цифра хвилин стоїть на одному рівні на всіх сторінках */
+@media (max-width:860px){.s1-p{width:85vw;max-width:100%;text-wrap:wrap}.s1-sts{min-height:212px;align-content:start}}
