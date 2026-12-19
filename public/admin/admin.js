@@ -387,6 +387,8 @@ function buildSections() {
     out.push(s);
     if (s.id === 'aboutFacts') out.push(
       sharedAboutSection('services', 'aboutServices', 'services', 'Той самий блок, що й на головній. Назви і ціни послуг спільні для обох сторінок, а перемикач нижче ховає блок лише на сторінці «Про нас»'),
+      sharedAboutSection('works', 'aboutWorks', 'works', 'Той самий блок, що й на головній. Фото робіт спільні для обох сторінок, а перемикач нижче ховає блок лише на сторінці «Про нас»'));
+    if (s.id === 'aboutAdv') out.push(
       sharedAboutSection('team', 'aboutTeam', 'team', 'Той самий блок, що й на головній. Барбери спільні для обох сторінок, а перемикач нижче ховає блок лише на сторінці «Про нас»'));
   }
   SECTIONS = out;
