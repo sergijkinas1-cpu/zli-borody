@@ -73,14 +73,14 @@
   .s1{height:520vh}
   .s1-ph{width:100%;height:56%}
   .s1-shade{background:linear-gradient(0deg,var(--bg) 44%,rgba(20,20,20,.6) 56%,rgba(20,20,20,0) 72%),linear-gradient(180deg,rgba(20,20,20,.75),rgba(20,20,20,0) 26%)}
-  .s1-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;padding-top:calc(var(--hh,68px) + 18px);padding-bottom:24px}
+  .s1-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;padding-top:calc(var(--hh,68px) + 18px);padding-bottom:29px}
   .s1-head{grid-column:1/-1;grid-row:1}
   .s1-num{grid-column:2;grid-row:2;align-self:end;margin:0 0 18px;gap:6px}
-  .s1-num b{font-size:96px;-webkit-text-stroke:1.5px #fff}
+  .s1-num b{font-size:100px;-webkit-text-stroke:1.5px #fff}
   .s1-num span{font-size:26px}
   .s1-sts{grid-column:1/-1;grid-row:3;align-self:end;max-width:none}
   .s1-st h3{margin-top:14px;font-size:44px}
-  .s1-p{margin-top:12px;font-size:18px;line-height:1.25}
+  .s1-p{margin-top:12px;font-size:16px;line-height:1.25}
   .s1-tl{grid-row:4;margin-top:22px}
   .s1-labs{display:none}
   .s1-ruler{height:24px}
@@ -92,9 +92,9 @@
 }
 @media (max-width:560px){
   .s1-t{font-size:34px}
-  .s1-num b{font-size:84px}
+  .s1-num b{font-size:88px}
   .s1-st h3{font-size:40px}
-  .s1-p{font-size:17px}
+  .s1-p{font-size:15px}
   .s1-k{font-size:13px;padding:5px 9px}
 }
 
