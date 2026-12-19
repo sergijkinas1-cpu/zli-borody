@@ -73,7 +73,7 @@
   .s1{height:520vh}
   .s1-ph{width:100%;height:56%}
   .s1-shade{background:linear-gradient(0deg,var(--bg) 44%,rgba(20,20,20,.6) 56%,rgba(20,20,20,0) 72%),linear-gradient(180deg,rgba(20,20,20,.75),rgba(20,20,20,0) 26%)}
-  .s1-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;padding-top:calc(var(--hh,68px) + 18px);padding-bottom:84px}
+  .s1-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;padding-top:calc(var(--hh,68px) + 18px);padding-bottom:94px}
   .s1-head{grid-column:1/-1;grid-row:1}
   .s1-num{grid-column:2;grid-row:2;align-self:end;margin:0 0 18px;gap:6px}
   .s1-num b{font-size:103px;-webkit-text-stroke:1.5px #fff}
@@ -120,7 +120,7 @@
 /* Варіант В. Велике контурне слово позаду тексту */
 .sv-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:24vw;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);white-space:nowrap;pointer-events:none}
 @media (max-width:560px){
-  .sv-fill{font-size:25px;line-height:1.12;width:88vw;max-width:100%;text-wrap:pretty}
+  .sv-fill{font-size:26px;line-height:1.12;width:88vw;max-width:100%;text-wrap:pretty}
   .sv-k{font-size:13px;margin-bottom:20px}
   .sv-mark{font-size:34vw;-webkit-text-stroke:1px rgba(255,255,255,.1)}
 }
