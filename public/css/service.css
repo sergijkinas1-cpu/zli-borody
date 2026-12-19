@@ -183,6 +183,6 @@
 /* Плавний перехід від першого екрана послуги до наступного блоку */
 .sp-hero::after{background:linear-gradient(0deg,var(--bg),rgba(20,20,20,0) 18%),linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.55) 45%,rgba(8,8,8,.2)),linear-gradient(0deg,var(--bg),transparent 30%)}
 @media (max-width:860px){.sp-hero::after{background:linear-gradient(0deg,var(--bg),rgba(20,20,20,0) 22%),linear-gradient(180deg,rgba(8,8,8,.85),rgba(8,8,8,.4) 14%,rgba(8,8,8,0) 30%),linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.55) 45%,rgba(8,8,8,.2)),linear-gradient(0deg,var(--bg),transparent 30%)}}
-/* Відступ від «Про послугу» до заголовка етапів. 120px на десктопі, 90px на мобілці */
-.sv-about.sv-a{padding-bottom:0;z-index:2}
-.sv-about.sv-a + .s1{margin-top:-5px}
+/* Відступ від «Про послугу» до початку фото етапів. 150px на десктопі, 130px на мобілці */
+.sv-about.sv-a{padding-bottom:150px;z-index:2}
+@media (max-width:860px){.sv-about.sv-a{padding-bottom:130px}}
