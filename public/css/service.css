@@ -120,7 +120,7 @@
 /* Варіант В. Велике контурне слово позаду тексту */
 .sv-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:24vw;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);white-space:nowrap;pointer-events:none}
 @media (max-width:560px){
-  .sv-fill{font-size:18px;line-height:1.1}
+  .sv-fill{font-size:28px;line-height:1.1}
   .sv-k{font-size:13px;margin-bottom:20px}
   .sv-mark{font-size:34vw;-webkit-text-stroke:1px rgba(255,255,255,.1)}
 }
@@ -170,8 +170,8 @@
 @media (max-width:860px){
   /* «Про послугу» на мобілці ліворуч, червоний підзаголовок */
   .sv-in{align-items:flex-start;text-align:left}
-  .sv-k{margin-bottom:18px}
-  .sv-sub{margin-top:16px;font-size:14px;line-height:1.45;font-weight:300;color:#cacaca;width:100%}
+  .sv-k{margin-bottom:18px;font-size:12px}
+  .sv-sub{margin-top:16px;font-size:16px;line-height:1.45;font-weight:300;color:#cacaca;width:100%}
   /* Етапи. Фото помітніше, м'який перехід зверху, лінійка ближче до опису */
   .s1-ph{height:62%}
   .s1-shade{background:linear-gradient(0deg,var(--bg) 34%,rgba(20,20,20,.6) 46%,rgba(20,20,20,0) 60%),linear-gradient(180deg,var(--bg),rgba(20,20,20,.7) 9%,rgba(20,20,20,0) 30%)}
@@ -183,3 +183,6 @@
 /* Плавний перехід від першого екрана послуги до наступного блоку */
 .sp-hero::after{background:linear-gradient(0deg,var(--bg),rgba(20,20,20,0) 18%),linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.55) 45%,rgba(8,8,8,.2)),linear-gradient(0deg,var(--bg),transparent 30%)}
 @media (max-width:860px){.sp-hero::after{background:linear-gradient(0deg,var(--bg),rgba(20,20,20,0) 22%),linear-gradient(180deg,rgba(8,8,8,.85),rgba(8,8,8,.4) 14%,rgba(8,8,8,0) 30%),linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.55) 45%,rgba(8,8,8,.2)),linear-gradient(0deg,var(--bg),transparent 30%)}}
+/* Відступ від «Про послугу» до заголовка етапів. 120px на десктопі, 90px на мобілці */
+.sv-about.sv-a{padding-bottom:0;z-index:2}
+.sv-about.sv-a + .s1{margin-top:-5px}
