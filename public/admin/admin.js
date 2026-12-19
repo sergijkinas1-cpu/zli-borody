@@ -102,10 +102,10 @@ const btnFields = (base) => ({ group: 'Кнопка запису', hint: 'Пор
   { t: 'text', k: base + '.btnLabel', label: 'Текст кнопки', max: 24, ph: () => S.content.settings.bookingLabel },
   { t: 'link', k: base + '.btnUrl', label: 'Посилання кнопки', ph: () => S.content.settings.bookingUrl },
 ] });
-const vis = (v) => String(v ?? '').replace(/[*~\n]/g, '');
+const vis = (v) => String(v ?? '').replace(/\[[кКтТ]\]/g, '').replace(/[*~\n]/g, '');
 // Перемикач показу блоку. Однаковий для всіх блоків сторінок «Про нас» і послуг
 const blockToggle = (base) => ({ t: 'toggle', k: base + '.enabled', label: 'Показувати блок на сторінці', hint: 'Вимкнений блок ховається з сайту, але всі тексти і фото в ньому зберігаються' });
-const HEAD_HINT = 'Виділіть слово і натисніть «Червоним», щоб виділити його кольором. Enter переносить рядок';
+const HEAD_HINT = 'Enter — новий рядок. [к] — перенос лише на комп\'ютері, [т] — лише на телефоні. Виділіть слово і натисніть «Червоним», щоб зробити його червоним';
 
 const BASE_SECTIONS = [
   { h: 'Загальне' },
@@ -318,12 +318,12 @@ const SERVICE_BLOCKS = [
       { row: [{ t: 'text', k: b + '.timeLabel', label: 'Підпис', max: 20 }, { t: 'text', k: b + '.time', label: 'Тривалість', max: 16 }] },
     ] },
   ] },
-  { id: 'svcAbout', key: 'about', title: 'Про послугу', desc: 'Короткий опис послуги по центру. Текст заливається по словах при скролі, слова в зірочках стають червоними', anchor: 'about-service', groups: (b) => [
+  { id: 'svcAbout', key: 'about', title: 'Про послугу', desc: 'Короткий опис послуги. Текст заливається по словах при скролі', anchor: 'about-service', groups: (b) => [
     { fields: [
       blockToggle(b),
       { t: 'text', k: b + '.label', label: 'Червона мітка над текстом', max: 24, hint: 'Порожнє поле ховає мітку' },
       { t: 'heading', k: b + '.text', label: 'Текст', max: 260, lines: 4, line: 60, hint: HEAD_HINT },
-      { t: 'textarea', k: b + '.sub', label: 'Опис під текстом', max: 400, lines: 4, hint: 'Дрібніший текст під основним. Порожнє поле ховає його' },
+      { t: 'heading', k: b + '.sub', label: 'Опис під текстом', max: 400, lines: 4, cls: 'tall', hint: 'Дрібніший текст під основним, порожнє поле ховає його. ' + HEAD_HINT },
       { t: 'text', k: b + '.style', label: 'Вигляд блоку', max: 1, hint: 'a — чистий фон, b — фото на фоні під темною заливкою, c — велике контурне слово позаду, d — текст праворуч і ціна з тривалістю ліворуч, e — текст із фактами і фото праворуч' },
       { t: 'image', k: b + '.image', label: 'Фото на фоні для вигляду b', maxPx: 2560 },
     ] },
@@ -335,8 +335,8 @@ const SERVICE_BLOCKS = [
       { row: [{ t: 'text', k: b + '.total', label: 'Тривалість візиту, хв', max: 3 }, { t: 'text', k: b + '.unit', label: 'Одиниця', max: 6 }] },
       { t: 'text', k: b + '.seoTitle', label: 'Заголовок вкладки окремої сторінки', max: 70 },
     ] },
-    { fields: [{ t: 'list', k: b + '.stages', label: 'Етапи', max: 8, pic: 'image', title: (it) => it.name || 'Новий етап', add: 'Додати етап', blank: { from: '', to: '', chip: '', name: 'Новий етап', text: '', image: '', alt: '' }, fields: [
-      { t: 'text', k: 'name', label: 'Назва етапу', max: 44 },
+    { fields: [{ t: 'list', k: b + '.stages', label: 'Етапи', max: 8, pic: 'image', title: (it) => vis(it.name) || 'Новий етап', add: 'Додати етап', blank: { from: '', to: '', chip: '', name: 'Новий етап', text: '', image: '', alt: '' }, fields: [
+      { t: 'heading', k: 'name', label: 'Назва етапу', max: 44, lines: 2, hint: HEAD_HINT },
       { row: [{ t: 'text', k: 'from', label: 'Початок, хв', max: 3 }, { t: 'text', k: 'to', label: 'Кінець, хв', max: 3 }] },
       { t: 'text', k: 'chip', label: 'Червона мітка', max: 16, hint: 'Порожнє поле покаже час етапу, наприклад 15–45 хв' },
       { t: 'heading', k: 'text', label: 'Опис', max: 220, lines: 4, line: 50, hint: HEAD_HINT },
@@ -757,8 +757,9 @@ function renderField(f, root) {
   const hint = f.hint ? `<div class="hint">${esc(f.hint)}</div>` : '';
   const ph = typeof f.ph === 'function' ? f.ph() : f.ph || '';
   const lim = f.max && f.t !== 'number';
-  const count = lim ? `<span class="count" data-count>${vis(val).length} з ${f.max}</span>` : '';
-  const upd = (v) => { set(root, f.k, v); if (lim) { const c = $('[data-count]', w); c.textContent = `${vis(v).length} з ${f.max}`; c.classList.toggle('over', vis(v).length > f.max); } if (f.onInput) f.onInput(v); changed(); };
+  const cnt = (v) => `${vis(v).length}/${f.max}` + (f.lines > 1 ? ` · рядків ${String(v ?? '').split('\n').length}/${f.lines}` : '');
+  const count = lim ? `<span class="count" data-count>${cnt(val)}</span>` : '';
+  const upd = (v) => { set(root, f.k, v); if (lim) { const c = $('[data-count]', w); c.textContent = cnt(v); c.classList.toggle('over', vis(v).length > f.max); } if (f.onInput) f.onInput(v); changed(); };
   // Жорстке обмеження. Довший текст або зайвий рядок не приймаються, щоб не зламати композицію
   const fits = (v, prev) => {
     if (f.soft) return true;
