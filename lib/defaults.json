@@ -86,43 +86,51 @@
   "items": [
    {
     "name": "Чоловіча стрижка",
-    "price": "від 500 грн",
-    "url": ""
+    "price": "від 550 грн",
+    "url": "",
+    "page": "cholovicha-stryzhka"
    },
    {
     "name": "Дитяча стрижка",
-    "price": "від 480 грн",
-    "url": ""
+    "price": "від 400 грн",
+    "url": "",
+    "page": "dytyacha-stryzhka"
    },
    {
     "name": "Фейд",
-    "price": "від 1600 грн",
-    "url": ""
+    "price": "від 550 грн",
+    "url": "",
+    "page": ""
    },
    {
     "name": "Батько + син",
     "price": "від 900 грн",
-    "url": ""
+    "url": "",
+    "page": "batko-i-syn"
    },
    {
     "name": "Стрижка бороди + вусів",
     "price": "від 450 грн",
-    "url": ""
+    "url": "",
+    "page": "stryzhka-borody-ta-vusiv"
    },
    {
     "name": "Камуфляж волосся",
-    "price": "від 650 грн",
-    "url": ""
+    "price": "від 550 грн",
+    "url": "",
+    "page": "kamuflyazh-syvyny"
    },
    {
     "name": "Чоловіча стрижка + борода",
-    "price": "від 450 грн",
-    "url": ""
+    "price": "від 900 грн",
+    "url": "",
+    "page": "stryzhka-ta-boroda"
    },
    {
     "name": "Камуфляж бороди",
-    "price": "від 550 грн",
-    "url": ""
+    "price": "від 400 грн",
+    "url": "",
+    "page": "kamuflyazh-borody"
    }
   ],
   "btnLabel": "",

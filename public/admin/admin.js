@@ -154,10 +154,11 @@ const BASE_SECTIONS = [
       ...(i < 2 ? [{ t: 'image', k: 'image', label: 'Фото', hint: 'На сайті фото стає чорно-білим' }] : [{ t: 'note', text: 'У цій картці анімований малюнок, він не змінюється' }]),
     ] }] },
   ] },
-  { id: 'services', title: 'Наші послуги', desc: 'Список послуг з цінами. Кожна плашка веде на запис', path: '/', anchor: 'services', keys: ['services'], groups: [
+  { id: 'services', title: 'Наші послуги', desc: 'Список послуг з цінами. Плашка веде на сторінку послуги, якщо її ввімкнено, або на запис', path: '/', anchor: 'services', keys: ['services'], groups: [
     { fields: [{ t: 'heading', k: 'services.title', label: 'Заголовок', max: 30, lines: 2, line: 18, hint: HEAD_HINT }, { t: 'textarea', k: 'services.lead', label: 'Підзаголовок', max: 110, lines: 2, cls: 'short' }] },
-    { fields: [{ t: 'list', k: 'services.items', label: 'Послуги', max: 12, title: (it) => [it.name, it.price].filter(Boolean).join(' · ') || 'Нова послуга', add: 'Додати послугу', blank: { name: 'Нова послуга', price: 'від 500 грн', url: '' }, fields: [
+    { fields: [{ t: 'list', k: 'services.items', label: 'Послуги', max: 12, title: (it) => [it.name, it.price].filter(Boolean).join(' · ') || 'Нова послуга', add: 'Додати послугу', blank: { name: 'Нова послуга', price: 'від 500 грн', url: '', page: '' }, fields: [
       { row: [{ t: 'text', k: 'name', label: 'Назва', max: 28 }, { t: 'text', k: 'price', label: 'Ціна', max: 14, hint: 'Наприклад, від 500 грн' }] },
+      { t: 'text', k: 'page', label: 'Сторінка цієї послуги', max: 60, hint: 'Адреса сторінки послуги без косої риски, наприклад cholovicha-stryzhka. Плашка веде на неї, лише коли сторінку ввімкнено для показу, інакше на запис' },
       { t: 'link', k: 'url', label: 'Посилання на запис цієї послуги', hint: 'Порожнє поле веде на загальний запис', ph: () => S.content.services.btnUrl || S.content.settings.bookingUrl },
     ] }] },
     btnFields('services'),
