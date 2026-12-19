@@ -73,7 +73,7 @@
   .s1{height:520vh}
   .s1-ph{width:100%;height:56%}
   .s1-shade{background:linear-gradient(0deg,var(--bg) 44%,rgba(20,20,20,.6) 56%,rgba(20,20,20,0) 72%),linear-gradient(180deg,rgba(20,20,20,.75),rgba(20,20,20,0) 26%)}
-  .s1-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;padding-top:calc(var(--hh,68px) + 18px);padding-bottom:44px}
+  .s1-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;padding-top:calc(var(--hh,68px) + 18px);padding-bottom:64px}
   .s1-head{grid-column:1/-1;grid-row:1}
   .s1-num{grid-column:2;grid-row:2;align-self:end;margin:0 0 18px;gap:6px}
   .s1-num b{font-size:100px;-webkit-text-stroke:1.5px #fff}
@@ -161,7 +161,7 @@
 @media (max-width:560px){.sv-d .sv-fill,.sv-e .sv-fill{font-size:26px}}
 /* Мобільні етапи. Опис однакової ширини на всіх етапах */
 /* і однакова висота блоку, тому цифра хвилин стоїть на одному рівні на всіх сторінках */
-@media (max-width:860px){.s1-p{width:85vw;max-width:100%;text-wrap:wrap}.s1-sts{min-height:212px;align-content:start}}
+@media (max-width:860px){.s1-p{width:85vw;max-width:100%;text-wrap:wrap}.s1-sts{min-height:192px;align-content:start}}
 /* «Про послугу». Фіксована ширина тексту на десктопі і опис під ним */
 .sv-fill{width:min(900px,100%)}
 .sv-sub{margin:32px 0 0;width:min(720px,100%);color:#a8a8a8;font-size:18px;line-height:1.4;text-wrap:pretty}
