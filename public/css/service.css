@@ -24,7 +24,7 @@
   .sp-facts div{flex:1;padding:12px 14px}
   .sp-facts dt{font-size:11px}
   .sp-facts dd{font-size:19px}
-  .sp-hero .ab-btns{display:grid;grid-auto-flow:row;grid-template-columns:1fr;width:80%}
+  .sp-hero .ab-btns{display:grid;grid-auto-flow:row;grid-template-columns:1fr;width:57%}
 }
 
 /* Година у кріслі. Етапи візиту, лічильник хвилин і лінійка часу */
@@ -186,13 +186,16 @@
 /* Відступ від «Про послугу» до початку фото етапів. 150px на десктопі, 130px на мобілці */
 .sv-about.sv-a{padding-bottom:150px;z-index:2}
 @media (max-width:860px){
-  .sv-about.sv-a{padding-top:calc(var(--gap) * 1.3 - 20px);padding-bottom:55px}
+  .sv-about.sv-a{padding-top:calc(var(--gap) * 1.3 - 30px);padding-bottom:45px}
   .sv-about .sv-sub{margin-top:18px}
   .sp-facts{background:rgba(34,34,34,.86);border:1px solid rgba(255,255,255,.14)}
   .sp-facts div{border-left-color:rgba(255,255,255,.14)}
   .sp-facts dt{color:#bdbdbd}
   .s1-t{transform:translateY(-3px)}
   .s1-ph{height:66%}
+  /* Блок етапів має сталу велику висоту. Коли нижня панель Chrome ховається чи з'являється, фото і текст не стрибають */
+  .s1-pin{height:100vh;height:100lvh}
+  .s1-in{padding-bottom:calc(94px + 100vh - 100svh);padding-bottom:calc(94px + 100lvh - 100svh)}
 }
 
 /* Перенос рядка лише на комп'ютері [к] або лише на телефоні [т] */
