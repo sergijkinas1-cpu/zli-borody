@@ -73,7 +73,7 @@
   .s1{height:520vh}
   .s1-ph{width:100%;height:56%}
   .s1-shade{background:linear-gradient(0deg,var(--bg) 44%,rgba(20,20,20,.6) 56%,rgba(20,20,20,0) 72%),linear-gradient(180deg,rgba(20,20,20,.75),rgba(20,20,20,0) 26%)}
-  .s1-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;padding-top:calc(var(--hh,68px) + 18px);padding-bottom:94px}
+  .s1-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;padding-top:calc(var(--hh,68px) + 18px);padding-bottom:104px}
   .s1-head{grid-column:1/-1;grid-row:1}
   .s1-num{grid-column:2;grid-row:2;align-self:end;margin:0 0 18px;gap:6px}
   .s1-num b{font-size:103px;-webkit-text-stroke:1.5px #fff}
@@ -186,7 +186,7 @@
 /* Відступ від «Про послугу» до початку фото етапів. 150px на десктопі, 130px на мобілці */
 .sv-about.sv-a{padding-bottom:150px;z-index:2}
 @media (max-width:860px){
-  .sv-about.sv-a{padding-top:calc(var(--gap) * 1.3 - 30px);padding-bottom:45px}
+  .sv-about.sv-a{padding-top:calc(var(--gap) * 1.3 - 30px);padding-bottom:30px}
   .sv-about .sv-sub{margin-top:18px}
   .sp-facts{background:rgba(34,34,34,.86);border:1px solid rgba(255,255,255,.14)}
   .sp-facts div{border-left-color:rgba(255,255,255,.14)}
@@ -195,7 +195,7 @@
   .s1-ph{height:66%}
   /* Блок етапів має сталу велику висоту. Коли нижня панель Chrome ховається чи з'являється, фото і текст не стрибають */
   .s1-pin{height:100vh;height:100lvh}
-  .s1-in{padding-bottom:calc(94px + 100vh - 100svh);padding-bottom:calc(94px + 100lvh - 100svh)}
+  .s1-in{padding-bottom:calc(104px + 100vh - 100svh);padding-bottom:calc(104px + 100lvh - 100svh)}
 }
 
 /* Перенос рядка лише на комп'ютері [к] або лише на телефоні [т] */
