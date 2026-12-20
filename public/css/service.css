@@ -203,3 +203,7 @@
 @media (min-width:861px){br.bm{display:none}}
 @media (max-width:560px){.sv-about .sv-fill{width:88vw;max-width:100%}}
 .sv-sub em,.s1-st h3 em{font-style:normal;color:var(--red)}
+/* Мобільна відстань від підписів лінійки етапів до наступного блоку 110px, з урахуванням запасу під нижню панель Chrome */
+@media (max-width:860px){
+  .s1 + section{position:relative;z-index:1;margin-top:-77px;margin-top:calc(-77px - (100lvh - 100svh))}
+}
