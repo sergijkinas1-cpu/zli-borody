@@ -174,3 +174,8 @@
   .js .fx-media{clip-path:none}
   .fx-media video{display:none}
 }
+/* Мобільний перший екран «Про нас». Кнопки трохи вужчі, весь текст на 15px нижче */
+@media (max-width:560px){
+  .ab-hero .ab-btns{width:76%}
+  .ab-hero .wrap{padding-bottom:calc(25px + env(safe-area-inset-bottom,0px))}
+}
