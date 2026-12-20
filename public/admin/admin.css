@@ -395,3 +395,7 @@ a.perm-url:hover{text-decoration:underline}
 .pcard.on{box-shadow:inset 3px 0 0 var(--red)}
 .svc-cards .ord{grid-auto-flow:column}
 .svc-pick{margin:4px 0 18px}
+/* Списки вибору. Темніше тло на 30% і стрілка з відступом від краю */
+select.in{appearance:none;-webkit-appearance:none;background-color:#171717;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23cfcfcf' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:12px 8px;padding-right:46px;cursor:pointer}
+select.in:hover{background-color:#1c1c1c}
+select.in:focus{background-color:#171717}
