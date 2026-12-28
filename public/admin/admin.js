@@ -1517,17 +1517,18 @@ async function renderMedia(box) {
 async function renderAdmins(box) {
   box.insertAdjacentHTML('beforeend', `<div class="ed-h"><h2>Адміністратори</h2></div><p class="ed-desc">${esc(SEC.admins.desc)}. Людина входить зі свого Google-акаунта з цією поштою</p>
     <div class="group"><h3>Додати адміністратора</h3><form class="add-row" id="addAdm"><input class="in" type="email" placeholder="name@gmail.com" required><button class="btn btn-red">Додати</button></form></div><div class="hist" id="adms"></div>`);
+  let isMain = false;
   const draw = (items, me) => {
     $('#adms').innerHTML = items.map((a) => `<div class="arow"><span class="av" style="${a.picture ? `background-image:url('${esc(a.picture)}')` : ''}">${a.picture ? '' : esc(a.email[0])}</span>
-      <div style="min-width:0"><b>${esc(a.name || a.email)}</b> ${a.owner ? '<span class="pill pub">Власник</span>' : ''} ${a.email === me ? '<span class="pill drf">Це ви</span>' : ''}<small>${esc(a.email)} · ${a.lastLogin ? 'останній вхід ' + esc(fmtDate(a.lastLogin)) : 'ще не входив'}</small></div>
-      ${a.owner || a.email === me ? '<span></span>' : `<button class="icon-btn danger" data-rm="${esc(a.email)}" title="Забрати доступ">${ICON.del}</button>`}</div>`).join('');
+      <div style="min-width:0"><b>${esc(a.name || a.email)}</b> ${a.main ? '<span class="pill pub">Головний власник</span>' : a.owner ? '<span class="pill pub">Власник</span>' : ''} ${a.email === me ? '<span class="pill drf">Це ви</span>' : ''}<small>${esc(a.email)} · ${a.lastLogin ? 'останній вхід ' + esc(fmtDate(a.lastLogin)) : 'ще не входив'}</small></div>
+      ${a.main || a.email === me || (a.owner && !isMain) ? '<span></span>' : `<button class="icon-btn danger" data-rm="${esc(a.email)}" title="Забрати доступ">${ICON.del}</button>`}</div>`).join('');
     $$('[data-rm]', $('#adms')).forEach((b) => (b.onclick = async () => {
       if (!(await sure('Забрати доступ до адмінки у ' + b.dataset.rm + '?'))) return;
       try { const r = await api('/api/admins?email=' + encodeURIComponent(b.dataset.rm), { method: 'DELETE' }); draw(r.items, me); toast('Доступ забрано'); } catch (e) { toast(e.message, true); }
     }));
   };
   let me;
-  try { const r = await api('/api/admins'); me = r.me; draw(r.items, me); } catch (e) { toast(e.message, true); }
+  try { const r = await api('/api/admins'); me = r.me; isMain = Boolean(r.isMain); draw(r.items, me); } catch (e) { toast(e.message, true); }
   $('#addAdm').onsubmit = async (e) => {
     e.preventDefault();
     const i = $('input', e.target);
