@@ -505,7 +505,7 @@ a.chip-s:hover{color:#fff}
   .mm-socs{display:flex;gap:8px}
   .mm-socs a{width:46px;height:46px;display:grid;place-items:center;background:#282828;color:#c9c9c9;transition:background-color .25s,color .25s}
   .mm-socs a:active{background:var(--red);color:#fff}
-  .mm-socs svg{width:24px;height:24px}
+  .mm-socs svg{width:22px;height:22px}
   /* Пункти з'являються по черзі */
   /* Варіант зі склом. Щоб повернути суцільний фон, у render.js став MM_VARIANT = 'solid' */
   .mm-glass{background:rgba(12,12,12,.5);-webkit-backdrop-filter:blur(60px) saturate(150%);backdrop-filter:blur(60px) saturate(150%)}
@@ -554,3 +554,4 @@ a.chip-s:hover{color:#fff}
   .barber{aspect-ratio:316/490}
   .barber .cap{height:84px}
 }
+@media (max-width:560px){.mm-socs svg{width:21px;height:21px}}
